@@ -37,6 +37,8 @@ abstract class FederationAdminServiceBase extends $pb.GeneratedService {
   $async.Future<$14.FederationAdminServiceListDownstreamSPsResponse> listDownstreamSPs($pb.ServerContext ctx, $14.FederationAdminServiceListDownstreamSPsRequest request);
   $async.Future<$14.FederationAdminServiceDeleteDownstreamSPResponse> deleteDownstreamSP($pb.ServerContext ctx, $14.FederationAdminServiceDeleteDownstreamSPRequest request);
   $async.Future<$14.FederationAdminServiceRegisterDownstreamClientResponse> registerDownstreamClient($pb.ServerContext ctx, $14.FederationAdminServiceRegisterDownstreamClientRequest request);
+  $async.Future<$14.FederationAdminServiceAddClientIdPOptionResponse> addClientIdPOption($pb.ServerContext ctx, $14.FederationAdminServiceAddClientIdPOptionRequest request);
+  $async.Future<$14.FederationAdminServiceRemoveClientIdPOptionResponse> removeClientIdPOption($pb.ServerContext ctx, $14.FederationAdminServiceRemoveClientIdPOptionRequest request);
 
   $pb.GeneratedMessage createRequest($core.String methodName) {
     switch (methodName) {
@@ -56,6 +58,8 @@ abstract class FederationAdminServiceBase extends $pb.GeneratedService {
       case 'ListDownstreamSPs': return $14.FederationAdminServiceListDownstreamSPsRequest();
       case 'DeleteDownstreamSP': return $14.FederationAdminServiceDeleteDownstreamSPRequest();
       case 'RegisterDownstreamClient': return $14.FederationAdminServiceRegisterDownstreamClientRequest();
+      case 'AddClientIdPOption': return $14.FederationAdminServiceAddClientIdPOptionRequest();
+      case 'RemoveClientIdPOption': return $14.FederationAdminServiceRemoveClientIdPOptionRequest();
       default: throw $core.ArgumentError('Unknown method: $methodName');
     }
   }
@@ -78,6 +82,8 @@ abstract class FederationAdminServiceBase extends $pb.GeneratedService {
       case 'ListDownstreamSPs': return this.listDownstreamSPs(ctx, request as $14.FederationAdminServiceListDownstreamSPsRequest);
       case 'DeleteDownstreamSP': return this.deleteDownstreamSP(ctx, request as $14.FederationAdminServiceDeleteDownstreamSPRequest);
       case 'RegisterDownstreamClient': return this.registerDownstreamClient(ctx, request as $14.FederationAdminServiceRegisterDownstreamClientRequest);
+      case 'AddClientIdPOption': return this.addClientIdPOption(ctx, request as $14.FederationAdminServiceAddClientIdPOptionRequest);
+      case 'RemoveClientIdPOption': return this.removeClientIdPOption(ctx, request as $14.FederationAdminServiceRemoveClientIdPOptionRequest);
       default: throw $core.ArgumentError('Unknown method: $methodName');
     }
   }

@@ -344,4 +344,45 @@ extension type FederationAdminServiceClient (connect.Transport _transport) {
       onTrailer: onTrailer,
     );
   }
+
+  /// AddClientIdPOption enables an (OAuth client, external IdP) pairing so the
+  /// IdP is offered in that client's /authorize IdP picker. Idempotent on the
+  /// (client_id, idp_id) pair. The response carries the resulting option with
+  /// enabled = true.
+  Future<platformv1federation_admin.FederationAdminServiceAddClientIdPOptionResponse> addClientIdPOption(
+    platformv1federation_admin.FederationAdminServiceAddClientIdPOptionRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.FederationAdminService.addClientIdPOption,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
+
+  /// RemoveClientIdPOption DISABLES (enabled = false — it does NOT delete the
+  /// row, preserving the admin audit trail) an (OAuth client, external IdP)
+  /// pairing. The response carries the option with enabled = false.
+  Future<platformv1federation_admin.FederationAdminServiceRemoveClientIdPOptionResponse> removeClientIdPOption(
+    platformv1federation_admin.FederationAdminServiceRemoveClientIdPOptionRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.FederationAdminService.removeClientIdPOption,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
 }

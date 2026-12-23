@@ -68,7 +68,7 @@ void main() {
       );
       var logoutCalled = false;
       final refreshTransport = FakeTransportBuilder()
-          .unary(specs.AuthService.refreshToken, (req, ctx) => AuthResponse())
+          .unary(specs.AuthService.refreshToken, (req, ctx) => RefreshTokenResponse())
           .build();
 
       final interceptor = authInterceptor(
@@ -116,7 +116,7 @@ void main() {
         refreshToken: 'test-refresh-token',
       );
       final refreshTransport = FakeTransportBuilder()
-          .unary(specs.AuthService.refreshToken, (req, ctx) => AuthResponse())
+          .unary(specs.AuthService.refreshToken, (req, ctx) => RefreshTokenResponse())
           .build();
 
       final interceptor = authInterceptor(
@@ -160,9 +160,11 @@ void main() {
       var logoutCalled = false;
       final refreshTransport = FakeTransportBuilder()
           .unary(specs.AuthService.refreshToken, (req, ctx) {
-        return AuthResponse(
-          accessToken: 'new-access',
-          refreshToken: 'new-refresh',
+        return RefreshTokenResponse(
+          auth: AuthData(
+            accessToken: 'new-access',
+            refreshToken: 'new-refresh',
+          ),
         );
       }).build();
 
@@ -218,7 +220,7 @@ void main() {
         refreshToken: 'old-refresh',
       );
       var refreshCallCount = 0;
-      final refreshCompleter = Completer<AuthResponse>();
+      final refreshCompleter = Completer<RefreshTokenResponse>();
       final refreshTransport = FakeTransportBuilder()
           .unary(specs.AuthService.refreshToken, (req, ctx) {
         refreshCallCount++;
@@ -267,9 +269,11 @@ void main() {
       await Future.delayed(Duration.zero);
 
       // Complete the refresh.
-      refreshCompleter.complete(AuthResponse(
-        accessToken: 'new-access',
-        refreshToken: 'new-refresh',
+      refreshCompleter.complete(RefreshTokenResponse(
+        auth: AuthData(
+          accessToken: 'new-access',
+          refreshToken: 'new-refresh',
+        ),
       ));
 
       final results = await Future.wait(futures);
@@ -329,7 +333,7 @@ void main() {
       );
       var logoutCalled = false;
       final refreshTransport = FakeTransportBuilder()
-          .unary(specs.AuthService.refreshToken, (req, ctx) => AuthResponse())
+          .unary(specs.AuthService.refreshToken, (req, ctx) => RefreshTokenResponse())
           .build();
 
       final interceptor = authInterceptor(

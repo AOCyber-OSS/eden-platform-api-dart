@@ -91,6 +91,8 @@ class ApiKeyValidationServiceValidateApiKeyResponse extends $pb.GeneratedMessage
     $core.String? tenantId,
     $core.Iterable<$core.String>? scopes,
     $core.String? reason,
+    $core.String? identityId,
+    $core.String? tenantSlug,
   }) {
     final $result = create();
     if (valid != null) {
@@ -111,6 +113,12 @@ class ApiKeyValidationServiceValidateApiKeyResponse extends $pb.GeneratedMessage
     if (reason != null) {
       $result.reason = reason;
     }
+    if (identityId != null) {
+      $result.identityId = identityId;
+    }
+    if (tenantSlug != null) {
+      $result.tenantSlug = tenantSlug;
+    }
     return $result;
   }
   ApiKeyValidationServiceValidateApiKeyResponse._() : super();
@@ -124,6 +132,8 @@ class ApiKeyValidationServiceValidateApiKeyResponse extends $pb.GeneratedMessage
     ..aOS(4, _omitFieldNames ? '' : 'tenantId')
     ..pPS(5, _omitFieldNames ? '' : 'scopes')
     ..aOS(6, _omitFieldNames ? '' : 'reason')
+    ..aOS(7, _omitFieldNames ? '' : 'identityId')
+    ..aOS(8, _omitFieldNames ? '' : 'tenantSlug')
     ..hasRequiredFields = false
   ;
 
@@ -205,6 +215,34 @@ class ApiKeyValidationServiceValidateApiKeyResponse extends $pb.GeneratedMessage
   $core.bool hasReason() => $_has(5);
   @$pb.TagNumber(6)
   void clearReason() => clearField(6);
+
+  /// Global identity id of the key's owning account — the same value a
+  /// human access token for that person carries as `sub`. Only set when
+  /// valid=true. Empty only for legacy accounts not linked to an
+  /// identity; callers then fall back to account_id. Relying parties key
+  /// user rows and memberships on this, so a key and a browser session
+  /// of the same person resolve to the same subject.
+  @$pb.TagNumber(7)
+  $core.String get identityId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set identityId($core.String v) { $_setString(6, v); }
+  @$pb.TagNumber(7)
+  $core.bool hasIdentityId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIdentityId() => clearField(7);
+
+  /// Slug of the owning tenant — the same value a human access token
+  /// carries as `tnt`, and the tenant schema name relying parties use.
+  /// Only set when valid=true. tenant_id (the UUID) is kept for the
+  /// caller-side consistency check.
+  @$pb.TagNumber(8)
+  $core.String get tenantSlug => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set tenantSlug($core.String v) { $_setString(7, v); }
+  @$pb.TagNumber(8)
+  $core.bool hasTenantSlug() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearTenantSlug() => clearField(8);
 }
 
 class ApiKeyValidationServiceApi {

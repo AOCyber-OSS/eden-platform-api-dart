@@ -87,4 +87,21 @@ abstract final class AccountSelfService {
     platformv1account_self_service.AccountSelfServiceRevokeMyApiKeyRequest.new,
     platformv1account_self_service.AccountSelfServiceRevokeMyApiKeyResponse.new,
   );
+
+  /// MGMT-05 — Linked IdP listing + self-unlink (Obj 14 GID-08). The caller's
+  /// identity is resolved from the session; UnlinkMyIdP refuses to remove the
+  /// last remaining link (CodeFailedPrecondition) to prevent login lockout.
+  static const listMyIdPLinks = connect.Spec(
+    '/$name/ListMyIdPLinks',
+    connect.StreamType.unary,
+    platformv1account_self_service.AccountSelfServiceListMyIdPLinksRequest.new,
+    platformv1account_self_service.ListMyIdPLinksResponse.new,
+  );
+
+  static const unlinkMyIdP = connect.Spec(
+    '/$name/UnlinkMyIdP',
+    connect.StreamType.unary,
+    platformv1account_self_service.AccountSelfServiceUnlinkMyIdPRequest.new,
+    platformv1account_self_service.AccountSelfServiceUnlinkMyIdPResponse.new,
+  );
 }

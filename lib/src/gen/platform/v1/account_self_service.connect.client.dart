@@ -165,4 +165,41 @@ extension type AccountSelfServiceClient (connect.Transport _transport) {
       onTrailer: onTrailer,
     );
   }
+
+  /// MGMT-05 — Linked IdP listing + self-unlink (Obj 14 GID-08). The caller's
+  /// identity is resolved from the session; UnlinkMyIdP refuses to remove the
+  /// last remaining link (CodeFailedPrecondition) to prevent login lockout.
+  Future<platformv1account_self_service.ListMyIdPLinksResponse> listMyIdPLinks(
+    platformv1account_self_service.AccountSelfServiceListMyIdPLinksRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.AccountSelfService.listMyIdPLinks,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
+
+  Future<platformv1account_self_service.AccountSelfServiceUnlinkMyIdPResponse> unlinkMyIdP(
+    platformv1account_self_service.AccountSelfServiceUnlinkMyIdPRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.AccountSelfService.unlinkMyIdP,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
 }

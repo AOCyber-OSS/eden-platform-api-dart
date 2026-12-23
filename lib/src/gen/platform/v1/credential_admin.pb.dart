@@ -796,6 +796,7 @@ class CredentialAdminServiceRotateApiKeyRequest extends $pb.GeneratedMessage {
     $core.String? tenantId,
     $core.String? apiKeyId,
     $core.String? reason,
+    $0.Timestamp? expiresAt,
   }) {
     final $result = create();
     if (tenantId != null) {
@@ -807,6 +808,9 @@ class CredentialAdminServiceRotateApiKeyRequest extends $pb.GeneratedMessage {
     if (reason != null) {
       $result.reason = reason;
     }
+    if (expiresAt != null) {
+      $result.expiresAt = expiresAt;
+    }
     return $result;
   }
   CredentialAdminServiceRotateApiKeyRequest._() : super();
@@ -817,6 +821,7 @@ class CredentialAdminServiceRotateApiKeyRequest extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'tenantId')
     ..aOS(2, _omitFieldNames ? '' : 'apiKeyId')
     ..aOS(3, _omitFieldNames ? '' : 'reason')
+    ..aOM<$0.Timestamp>(4, _omitFieldNames ? '' : 'expiresAt', subBuilder: $0.Timestamp.create)
     ..hasRequiredFields = false
   ;
 
@@ -867,6 +872,21 @@ class CredentialAdminServiceRotateApiKeyRequest extends $pb.GeneratedMessage {
   $core.bool hasReason() => $_has(2);
   @$pb.TagNumber(3)
   void clearReason() => clearField(3);
+
+  /// Optional successor expiry. Unset: the predecessor's original lifetime
+  /// (expires_at - issued_at) counted from the rotation, or no expiry when
+  /// the predecessor had none. Set: must be more than 30 s in the future
+  /// (the same rule as MintApiKey), else InvalidArgument.
+  @$pb.TagNumber(4)
+  $0.Timestamp get expiresAt => $_getN(3);
+  @$pb.TagNumber(4)
+  set expiresAt($0.Timestamp v) { setField(4, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasExpiresAt() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearExpiresAt() => clearField(4);
+  @$pb.TagNumber(4)
+  $0.Timestamp ensureExpiresAt() => $_ensure(3);
 }
 
 class CredentialAdminServiceRotateApiKeyResponse extends $pb.GeneratedMessage {

@@ -201,6 +201,7 @@ class AccountData extends $pb.GeneratedMessage {
     $0.Timestamp? updatedAt,
     $core.String? createdBy,
     $core.String? lastModifiedBy,
+    $core.String? identityId,
   }) {
     final $result = create();
     if (id != null) {
@@ -245,6 +246,9 @@ class AccountData extends $pb.GeneratedMessage {
     if (lastModifiedBy != null) {
       $result.lastModifiedBy = lastModifiedBy;
     }
+    if (identityId != null) {
+      $result.identityId = identityId;
+    }
     return $result;
   }
   AccountData._() : super();
@@ -266,6 +270,7 @@ class AccountData extends $pb.GeneratedMessage {
     ..aOM<$0.Timestamp>(12, _omitFieldNames ? '' : 'updatedAt', subBuilder: $0.Timestamp.create)
     ..aOS(13, _omitFieldNames ? '' : 'createdBy')
     ..aOS(14, _omitFieldNames ? '' : 'lastModifiedBy')
+    ..aOS(15, _omitFieldNames ? '' : 'identityId')
     ..hasRequiredFields = false
   ;
 
@@ -437,6 +442,34 @@ class AccountData extends $pb.GeneratedMessage {
   $core.bool hasLastModifiedBy() => $_has(13);
   @$pb.TagNumber(14)
   void clearLastModifiedBy() => clearField(14);
+
+  ///  identity_id is the GLOBAL identity this account belongs to
+  ///  (aoid.identities.id) — the same value an access token carries as `sub`.
+  ///
+  ///  WHY A CALLER NEEDS THIS. A relying party keeps one local user row per
+  ///  PERSON, but an account is per TENANT: someone in two workspaces has two
+  ///  accounts and one identity. So the durable key for a mirror row is the
+  ///  identity, not the account, and provisioning is the only moment the caller
+  ///  can learn it — AOID exposes no lookup-by-email RPC.
+  ///
+  ///  Returning it here is what lets AODex store the identity at signup and
+  ///  later resolve an AOID access token straight to its local user, with NO
+  ///  account_id/email lookup added to /oauth/introspect. That is the whole
+  ///  reason this field exists rather than widening the introspection response,
+  ///  which is cached and covered by a detached JWS at the AOEdge boundary.
+  ///
+  ///  EMPTY when the account has no identity yet. Legacy accounts provisioned
+  ///  before Objective 11 Phase 2 have identity_id NULL until something
+  ///  re-provisions them; callers MUST treat empty as "not yet linked" rather
+  ///  than as an error.
+  @$pb.TagNumber(15)
+  $core.String get identityId => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set identityId($core.String v) { $_setString(14, v); }
+  @$pb.TagNumber(15)
+  $core.bool hasIdentityId() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearIdentityId() => clearField(15);
 }
 
 /// ProvisionAccountRequest provisions a human account.
@@ -1291,6 +1324,420 @@ class UpdateAccountResponse extends $pb.GeneratedMessage {
   void clearAccount() => clearField(1);
   @$pb.TagNumber(1)
   AccountData ensureAccount() => $_ensure(0);
+}
+
+/// AssistedAccountRecoveryRequest — see AssistedAccountRecovery. Carries no
+/// actor, assurance, or step-up field: the admin identity and AAL are derived
+/// from the authenticated session/cert context, never from the wire, matching
+/// every other AccountAdminService mutation.
+class AssistedAccountRecoveryRequest extends $pb.GeneratedMessage {
+  factory AssistedAccountRecoveryRequest({
+    $core.String? tenantId,
+    $core.String? accountId,
+    $core.String? newEmail,
+    $core.String? reason,
+  }) {
+    final $result = create();
+    if (tenantId != null) {
+      $result.tenantId = tenantId;
+    }
+    if (accountId != null) {
+      $result.accountId = accountId;
+    }
+    if (newEmail != null) {
+      $result.newEmail = newEmail;
+    }
+    if (reason != null) {
+      $result.reason = reason;
+    }
+    return $result;
+  }
+  AssistedAccountRecoveryRequest._() : super();
+  factory AssistedAccountRecoveryRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory AssistedAccountRecoveryRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AssistedAccountRecoveryRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'tenantId')
+    ..aOS(2, _omitFieldNames ? '' : 'accountId')
+    ..aOS(3, _omitFieldNames ? '' : 'newEmail')
+    ..aOS(4, _omitFieldNames ? '' : 'reason')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  AssistedAccountRecoveryRequest clone() => AssistedAccountRecoveryRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  AssistedAccountRecoveryRequest copyWith(void Function(AssistedAccountRecoveryRequest) updates) => super.copyWith((message) => updates(message as AssistedAccountRecoveryRequest)) as AssistedAccountRecoveryRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AssistedAccountRecoveryRequest create() => AssistedAccountRecoveryRequest._();
+  AssistedAccountRecoveryRequest createEmptyInstance() => create();
+  static $pb.PbList<AssistedAccountRecoveryRequest> createRepeated() => $pb.PbList<AssistedAccountRecoveryRequest>();
+  @$core.pragma('dart2js:noInline')
+  static AssistedAccountRecoveryRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AssistedAccountRecoveryRequest>(create);
+  static AssistedAccountRecoveryRequest? _defaultInstance;
+
+  /// tenant_id is the target tenant (canonical field 1 for tenant scope).
+  @$pb.TagNumber(1)
+  $core.String get tenantId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set tenantId($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasTenantId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTenantId() => clearField(1);
+
+  /// account_id identifies the subject. Email is never an identifier here — it
+  /// is unique per-tenant only, and it is the very field being changed.
+  @$pb.TagNumber(2)
+  $core.String get accountId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set accountId($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasAccountId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAccountId() => clearField(2);
+
+  /// new_email is the address the account is repointed to and where the
+  /// recovery link is delivered.
+  @$pb.TagNumber(3)
+  $core.String get newEmail => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set newEmail($core.String v) { $_setString(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasNewEmail() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearNewEmail() => clearField(3);
+
+  /// reason is required and recorded in the audit event.
+  @$pb.TagNumber(4)
+  $core.String get reason => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set reason($core.String v) { $_setString(3, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasReason() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearReason() => clearField(4);
+}
+
+/// AssistedAccountRecoveryResponse is intentionally empty: success is the
+/// absence of an error, and no token or recovery URL is ever returned on the
+/// wire. Reserved for forward-compat additions (matches
+/// AccountAdminServiceClearAccountMFAFactorsResponse).
+class AssistedAccountRecoveryResponse extends $pb.GeneratedMessage {
+  factory AssistedAccountRecoveryResponse() => create();
+  AssistedAccountRecoveryResponse._() : super();
+  factory AssistedAccountRecoveryResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory AssistedAccountRecoveryResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AssistedAccountRecoveryResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  AssistedAccountRecoveryResponse clone() => AssistedAccountRecoveryResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  AssistedAccountRecoveryResponse copyWith(void Function(AssistedAccountRecoveryResponse) updates) => super.copyWith((message) => updates(message as AssistedAccountRecoveryResponse)) as AssistedAccountRecoveryResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AssistedAccountRecoveryResponse create() => AssistedAccountRecoveryResponse._();
+  AssistedAccountRecoveryResponse createEmptyInstance() => create();
+  static $pb.PbList<AssistedAccountRecoveryResponse> createRepeated() => $pb.PbList<AssistedAccountRecoveryResponse>();
+  @$core.pragma('dart2js:noInline')
+  static AssistedAccountRecoveryResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AssistedAccountRecoveryResponse>(create);
+  static AssistedAccountRecoveryResponse? _defaultInstance;
+}
+
+/// ForcePasswordResetRequest compels the holder of account_id to set a new
+/// password. It carries NO email field: the link goes to the address already on
+/// file, and an admin who needs to change that address must use
+/// AssistedAccountRecovery, which is audited as the takeover-capable operation
+/// it is. It carries no password field either — see the RPC comment.
+class ForcePasswordResetRequest extends $pb.GeneratedMessage {
+  factory ForcePasswordResetRequest({
+    $core.String? tenantId,
+    $core.String? accountId,
+    $core.String? reason,
+  }) {
+    final $result = create();
+    if (tenantId != null) {
+      $result.tenantId = tenantId;
+    }
+    if (accountId != null) {
+      $result.accountId = accountId;
+    }
+    if (reason != null) {
+      $result.reason = reason;
+    }
+    return $result;
+  }
+  ForcePasswordResetRequest._() : super();
+  factory ForcePasswordResetRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ForcePasswordResetRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ForcePasswordResetRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'tenantId')
+    ..aOS(2, _omitFieldNames ? '' : 'accountId')
+    ..aOS(3, _omitFieldNames ? '' : 'reason')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  ForcePasswordResetRequest clone() => ForcePasswordResetRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  ForcePasswordResetRequest copyWith(void Function(ForcePasswordResetRequest) updates) => super.copyWith((message) => updates(message as ForcePasswordResetRequest)) as ForcePasswordResetRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ForcePasswordResetRequest create() => ForcePasswordResetRequest._();
+  ForcePasswordResetRequest createEmptyInstance() => create();
+  static $pb.PbList<ForcePasswordResetRequest> createRepeated() => $pb.PbList<ForcePasswordResetRequest>();
+  @$core.pragma('dart2js:noInline')
+  static ForcePasswordResetRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ForcePasswordResetRequest>(create);
+  static ForcePasswordResetRequest? _defaultInstance;
+
+  /// tenant_id is the target tenant (canonical field 1 for tenant scope).
+  @$pb.TagNumber(1)
+  $core.String get tenantId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set tenantId($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasTenantId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTenantId() => clearField(1);
+
+  /// account_id identifies the subject.
+  @$pb.TagNumber(2)
+  $core.String get accountId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set accountId($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasAccountId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAccountId() => clearField(2);
+
+  /// reason is required and recorded in the audit event.
+  @$pb.TagNumber(3)
+  $core.String get reason => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set reason($core.String v) { $_setString(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasReason() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearReason() => clearField(3);
+}
+
+/// ForcePasswordResetResponse is intentionally empty: success is the absence of
+/// an error, and no token or recovery URL is ever returned on the wire.
+/// Reserved for forward-compat additions.
+class ForcePasswordResetResponse extends $pb.GeneratedMessage {
+  factory ForcePasswordResetResponse() => create();
+  ForcePasswordResetResponse._() : super();
+  factory ForcePasswordResetResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ForcePasswordResetResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ForcePasswordResetResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  ForcePasswordResetResponse clone() => ForcePasswordResetResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  ForcePasswordResetResponse copyWith(void Function(ForcePasswordResetResponse) updates) => super.copyWith((message) => updates(message as ForcePasswordResetResponse)) as ForcePasswordResetResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ForcePasswordResetResponse create() => ForcePasswordResetResponse._();
+  ForcePasswordResetResponse createEmptyInstance() => create();
+  static $pb.PbList<ForcePasswordResetResponse> createRepeated() => $pb.PbList<ForcePasswordResetResponse>();
+  @$core.pragma('dart2js:noInline')
+  static ForcePasswordResetResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ForcePasswordResetResponse>(create);
+  static ForcePasswordResetResponse? _defaultInstance;
+}
+
+/// SendAccountActivationRequest mails the holder of account_id the link that
+/// lets them set their first password. Like ForcePasswordResetRequest it carries
+/// NO email field (the link goes to the address on file, so this cannot repoint
+/// an account) and NO password field (this service has no set-password verb).
+class SendAccountActivationRequest extends $pb.GeneratedMessage {
+  factory SendAccountActivationRequest({
+    $core.String? tenantId,
+    $core.String? accountId,
+    $core.String? reason,
+    $core.String? clientId,
+  }) {
+    final $result = create();
+    if (tenantId != null) {
+      $result.tenantId = tenantId;
+    }
+    if (accountId != null) {
+      $result.accountId = accountId;
+    }
+    if (reason != null) {
+      $result.reason = reason;
+    }
+    if (clientId != null) {
+      $result.clientId = clientId;
+    }
+    return $result;
+  }
+  SendAccountActivationRequest._() : super();
+  factory SendAccountActivationRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory SendAccountActivationRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'SendAccountActivationRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'tenantId')
+    ..aOS(2, _omitFieldNames ? '' : 'accountId')
+    ..aOS(3, _omitFieldNames ? '' : 'reason')
+    ..aOS(4, _omitFieldNames ? '' : 'clientId')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  SendAccountActivationRequest clone() => SendAccountActivationRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  SendAccountActivationRequest copyWith(void Function(SendAccountActivationRequest) updates) => super.copyWith((message) => updates(message as SendAccountActivationRequest)) as SendAccountActivationRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SendAccountActivationRequest create() => SendAccountActivationRequest._();
+  SendAccountActivationRequest createEmptyInstance() => create();
+  static $pb.PbList<SendAccountActivationRequest> createRepeated() => $pb.PbList<SendAccountActivationRequest>();
+  @$core.pragma('dart2js:noInline')
+  static SendAccountActivationRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SendAccountActivationRequest>(create);
+  static SendAccountActivationRequest? _defaultInstance;
+
+  /// tenant_id is the target tenant (canonical field 1 for tenant scope).
+  @$pb.TagNumber(1)
+  $core.String get tenantId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set tenantId($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasTenantId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTenantId() => clearField(1);
+
+  /// account_id identifies the subject.
+  @$pb.TagNumber(2)
+  $core.String get accountId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set accountId($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasAccountId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAccountId() => clearField(2);
+
+  /// reason is required and recorded in the audit event. A migration should say
+  /// so here — it is what separates a bulk activation wave from a support desk
+  /// one when the audit trail is read back months later.
+  @$pb.TagNumber(3)
+  $core.String get reason => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set reason($core.String v) { $_setString(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasReason() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearReason() => clearField(3);
+
+  ///  client_id NAMES the OAuth client the holder should be returned to once
+  ///  they have set their password. It is a NAME, never a URL, and that is the
+  ///  whole design: the issuer resolves the destination from its own
+  ///  oauth_clients registry, so no caller-supplied address ever reaches a
+  ///  redirect on a password-set path. A caller can only ask to be sent
+  ///  somewhere the issuer already trusts; it cannot describe a destination.
+  ///
+  ///  An allow-listed redirect_uri field would have been the obvious shape and
+  ///  is strictly weaker — it puts an attacker-influenceable string one regex
+  ///  bug away from an open redirect on the single endpoint where the user is
+  ///  typing a new credential. Compare platform/v1 handoff codes (50-05), which
+  ///  exist because putting the *token* in the URL was the same mistake in a
+  ///  different position.
+  ///
+  ///  OPTIONAL. Empty means "no opinion" and MUST behave exactly as it did
+  ///  before this field existed: the holder lands on the issuer's own portal.
+  ///  Unknown or unregistered values resolve to that same default rather than
+  ///  erroring — a caller must not be able to probe the client registry by
+  ///  watching this RPC succeed or fail.
+  @$pb.TagNumber(4)
+  $core.String get clientId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set clientId($core.String v) { $_setString(3, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasClientId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearClientId() => clearField(4);
+}
+
+/// SendAccountActivationResponse is intentionally empty: success is the absence
+/// of an error, and no token or activation URL is ever returned on the wire.
+/// Reserved for forward-compat additions.
+class SendAccountActivationResponse extends $pb.GeneratedMessage {
+  factory SendAccountActivationResponse() => create();
+  SendAccountActivationResponse._() : super();
+  factory SendAccountActivationResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory SendAccountActivationResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'SendAccountActivationResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  SendAccountActivationResponse clone() => SendAccountActivationResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  SendAccountActivationResponse copyWith(void Function(SendAccountActivationResponse) updates) => super.copyWith((message) => updates(message as SendAccountActivationResponse)) as SendAccountActivationResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SendAccountActivationResponse create() => SendAccountActivationResponse._();
+  SendAccountActivationResponse createEmptyInstance() => create();
+  static $pb.PbList<SendAccountActivationResponse> createRepeated() => $pb.PbList<SendAccountActivationResponse>();
+  @$core.pragma('dart2js:noInline')
+  static SendAccountActivationResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SendAccountActivationResponse>(create);
+  static SendAccountActivationResponse? _defaultInstance;
 }
 
 /// SuspendAccountRequest transitions an account to "suspended".
@@ -4914,6 +5361,355 @@ class AccountAdminServiceClearAccountMFAFactorsResponse extends $pb.GeneratedMes
   static AccountAdminServiceClearAccountMFAFactorsResponse? _defaultInstance;
 }
 
+enum AccountAdminServiceListRecoveryEventsRequest_Subject {
+  accountId, 
+  email, 
+  notSet
+}
+
+class AccountAdminServiceListRecoveryEventsRequest extends $pb.GeneratedMessage {
+  factory AccountAdminServiceListRecoveryEventsRequest({
+    $core.String? tenantId,
+    $core.String? accountId,
+    $core.String? email,
+    $core.String? reason,
+    $core.int? pageSize,
+    $core.String? pageToken,
+  }) {
+    final $result = create();
+    if (tenantId != null) {
+      $result.tenantId = tenantId;
+    }
+    if (accountId != null) {
+      $result.accountId = accountId;
+    }
+    if (email != null) {
+      $result.email = email;
+    }
+    if (reason != null) {
+      $result.reason = reason;
+    }
+    if (pageSize != null) {
+      $result.pageSize = pageSize;
+    }
+    if (pageToken != null) {
+      $result.pageToken = pageToken;
+    }
+    return $result;
+  }
+  AccountAdminServiceListRecoveryEventsRequest._() : super();
+  factory AccountAdminServiceListRecoveryEventsRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory AccountAdminServiceListRecoveryEventsRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static const $core.Map<$core.int, AccountAdminServiceListRecoveryEventsRequest_Subject> _AccountAdminServiceListRecoveryEventsRequest_SubjectByTag = {
+    2 : AccountAdminServiceListRecoveryEventsRequest_Subject.accountId,
+    3 : AccountAdminServiceListRecoveryEventsRequest_Subject.email,
+    0 : AccountAdminServiceListRecoveryEventsRequest_Subject.notSet
+  };
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AccountAdminServiceListRecoveryEventsRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..oo(0, [2, 3])
+    ..aOS(1, _omitFieldNames ? '' : 'tenantId')
+    ..aOS(2, _omitFieldNames ? '' : 'accountId')
+    ..aOS(3, _omitFieldNames ? '' : 'email')
+    ..aOS(4, _omitFieldNames ? '' : 'reason')
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'pageSize', $pb.PbFieldType.O3)
+    ..aOS(6, _omitFieldNames ? '' : 'pageToken')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  AccountAdminServiceListRecoveryEventsRequest clone() => AccountAdminServiceListRecoveryEventsRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  AccountAdminServiceListRecoveryEventsRequest copyWith(void Function(AccountAdminServiceListRecoveryEventsRequest) updates) => super.copyWith((message) => updates(message as AccountAdminServiceListRecoveryEventsRequest)) as AccountAdminServiceListRecoveryEventsRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AccountAdminServiceListRecoveryEventsRequest create() => AccountAdminServiceListRecoveryEventsRequest._();
+  AccountAdminServiceListRecoveryEventsRequest createEmptyInstance() => create();
+  static $pb.PbList<AccountAdminServiceListRecoveryEventsRequest> createRepeated() => $pb.PbList<AccountAdminServiceListRecoveryEventsRequest>();
+  @$core.pragma('dart2js:noInline')
+  static AccountAdminServiceListRecoveryEventsRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountAdminServiceListRecoveryEventsRequest>(create);
+  static AccountAdminServiceListRecoveryEventsRequest? _defaultInstance;
+
+  AccountAdminServiceListRecoveryEventsRequest_Subject whichSubject() => _AccountAdminServiceListRecoveryEventsRequest_SubjectByTag[$_whichOneof(0)]!;
+  void clearSubject() => clearField($_whichOneof(0));
+
+  @$pb.TagNumber(1)
+  $core.String get tenantId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set tenantId($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasTenantId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTenantId() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get accountId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set accountId($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasAccountId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAccountId() => clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get email => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set email($core.String v) { $_setString(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasEmail() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearEmail() => clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get reason => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set reason($core.String v) { $_setString(3, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasReason() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearReason() => clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get pageSize => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set pageSize($core.int v) { $_setSignedInt32(4, v); }
+  @$pb.TagNumber(5)
+  $core.bool hasPageSize() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearPageSize() => clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get pageToken => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set pageToken($core.String v) { $_setString(5, v); }
+  @$pb.TagNumber(6)
+  $core.bool hasPageToken() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearPageToken() => clearField(6);
+}
+
+/// AccountAdminServiceRecoveryEvent is one recovery-token history row. The token
+/// hash is deliberately NOT a field — it is never returned on the wire.
+class AccountAdminServiceRecoveryEvent extends $pb.GeneratedMessage {
+  factory AccountAdminServiceRecoveryEvent({
+    $core.String? id,
+    $0.Timestamp? requestedAt,
+    $0.Timestamp? expiresAt,
+    $0.Timestamp? consumedAt,
+    $core.String? refusedReason,
+    $core.String? requestingIp,
+    $core.String? requestingUa,
+    $core.String? consumedIp,
+  }) {
+    final $result = create();
+    if (id != null) {
+      $result.id = id;
+    }
+    if (requestedAt != null) {
+      $result.requestedAt = requestedAt;
+    }
+    if (expiresAt != null) {
+      $result.expiresAt = expiresAt;
+    }
+    if (consumedAt != null) {
+      $result.consumedAt = consumedAt;
+    }
+    if (refusedReason != null) {
+      $result.refusedReason = refusedReason;
+    }
+    if (requestingIp != null) {
+      $result.requestingIp = requestingIp;
+    }
+    if (requestingUa != null) {
+      $result.requestingUa = requestingUa;
+    }
+    if (consumedIp != null) {
+      $result.consumedIp = consumedIp;
+    }
+    return $result;
+  }
+  AccountAdminServiceRecoveryEvent._() : super();
+  factory AccountAdminServiceRecoveryEvent.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory AccountAdminServiceRecoveryEvent.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AccountAdminServiceRecoveryEvent', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOM<$0.Timestamp>(2, _omitFieldNames ? '' : 'requestedAt', subBuilder: $0.Timestamp.create)
+    ..aOM<$0.Timestamp>(3, _omitFieldNames ? '' : 'expiresAt', subBuilder: $0.Timestamp.create)
+    ..aOM<$0.Timestamp>(4, _omitFieldNames ? '' : 'consumedAt', subBuilder: $0.Timestamp.create)
+    ..aOS(5, _omitFieldNames ? '' : 'refusedReason')
+    ..aOS(6, _omitFieldNames ? '' : 'requestingIp')
+    ..aOS(7, _omitFieldNames ? '' : 'requestingUa')
+    ..aOS(8, _omitFieldNames ? '' : 'consumedIp')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  AccountAdminServiceRecoveryEvent clone() => AccountAdminServiceRecoveryEvent()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  AccountAdminServiceRecoveryEvent copyWith(void Function(AccountAdminServiceRecoveryEvent) updates) => super.copyWith((message) => updates(message as AccountAdminServiceRecoveryEvent)) as AccountAdminServiceRecoveryEvent;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AccountAdminServiceRecoveryEvent create() => AccountAdminServiceRecoveryEvent._();
+  AccountAdminServiceRecoveryEvent createEmptyInstance() => create();
+  static $pb.PbList<AccountAdminServiceRecoveryEvent> createRepeated() => $pb.PbList<AccountAdminServiceRecoveryEvent>();
+  @$core.pragma('dart2js:noInline')
+  static AccountAdminServiceRecoveryEvent getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountAdminServiceRecoveryEvent>(create);
+  static AccountAdminServiceRecoveryEvent? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $0.Timestamp get requestedAt => $_getN(1);
+  @$pb.TagNumber(2)
+  set requestedAt($0.Timestamp v) { setField(2, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasRequestedAt() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRequestedAt() => clearField(2);
+  @$pb.TagNumber(2)
+  $0.Timestamp ensureRequestedAt() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $0.Timestamp get expiresAt => $_getN(2);
+  @$pb.TagNumber(3)
+  set expiresAt($0.Timestamp v) { setField(3, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasExpiresAt() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearExpiresAt() => clearField(3);
+  @$pb.TagNumber(3)
+  $0.Timestamp ensureExpiresAt() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  $0.Timestamp get consumedAt => $_getN(3);
+  @$pb.TagNumber(4)
+  set consumedAt($0.Timestamp v) { setField(4, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasConsumedAt() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearConsumedAt() => clearField(4);
+  @$pb.TagNumber(4)
+  $0.Timestamp ensureConsumedAt() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $core.String get refusedReason => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set refusedReason($core.String v) { $_setString(4, v); }
+  @$pb.TagNumber(5)
+  $core.bool hasRefusedReason() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearRefusedReason() => clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get requestingIp => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set requestingIp($core.String v) { $_setString(5, v); }
+  @$pb.TagNumber(6)
+  $core.bool hasRequestingIp() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearRequestingIp() => clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get requestingUa => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set requestingUa($core.String v) { $_setString(6, v); }
+  @$pb.TagNumber(7)
+  $core.bool hasRequestingUa() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRequestingUa() => clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get consumedIp => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set consumedIp($core.String v) { $_setString(7, v); }
+  @$pb.TagNumber(8)
+  $core.bool hasConsumedIp() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearConsumedIp() => clearField(8);
+}
+
+class AccountAdminServiceListRecoveryEventsResponse extends $pb.GeneratedMessage {
+  factory AccountAdminServiceListRecoveryEventsResponse({
+    $core.Iterable<AccountAdminServiceRecoveryEvent>? events,
+    $core.String? nextPageToken,
+  }) {
+    final $result = create();
+    if (events != null) {
+      $result.events.addAll(events);
+    }
+    if (nextPageToken != null) {
+      $result.nextPageToken = nextPageToken;
+    }
+    return $result;
+  }
+  AccountAdminServiceListRecoveryEventsResponse._() : super();
+  factory AccountAdminServiceListRecoveryEventsResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory AccountAdminServiceListRecoveryEventsResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AccountAdminServiceListRecoveryEventsResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..pc<AccountAdminServiceRecoveryEvent>(1, _omitFieldNames ? '' : 'events', $pb.PbFieldType.PM, subBuilder: AccountAdminServiceRecoveryEvent.create)
+    ..aOS(2, _omitFieldNames ? '' : 'nextPageToken')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  AccountAdminServiceListRecoveryEventsResponse clone() => AccountAdminServiceListRecoveryEventsResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  AccountAdminServiceListRecoveryEventsResponse copyWith(void Function(AccountAdminServiceListRecoveryEventsResponse) updates) => super.copyWith((message) => updates(message as AccountAdminServiceListRecoveryEventsResponse)) as AccountAdminServiceListRecoveryEventsResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AccountAdminServiceListRecoveryEventsResponse create() => AccountAdminServiceListRecoveryEventsResponse._();
+  AccountAdminServiceListRecoveryEventsResponse createEmptyInstance() => create();
+  static $pb.PbList<AccountAdminServiceListRecoveryEventsResponse> createRepeated() => $pb.PbList<AccountAdminServiceListRecoveryEventsResponse>();
+  @$core.pragma('dart2js:noInline')
+  static AccountAdminServiceListRecoveryEventsResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountAdminServiceListRecoveryEventsResponse>(create);
+  static AccountAdminServiceListRecoveryEventsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<AccountAdminServiceRecoveryEvent> get events => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.String get nextPageToken => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set nextPageToken($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasNextPageToken() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearNextPageToken() => clearField(2);
+}
+
 class AccountAdminServiceApi {
   $pb.RpcClient _client;
   AccountAdminServiceApi(this._client);
@@ -4932,6 +5728,15 @@ class AccountAdminServiceApi {
   ;
   $async.Future<UpdateAccountResponse> updateAccount($pb.ClientContext? ctx, UpdateAccountRequest request) =>
     _client.invoke<UpdateAccountResponse>(ctx, 'AccountAdminService', 'UpdateAccount', request, UpdateAccountResponse())
+  ;
+  $async.Future<AssistedAccountRecoveryResponse> assistedAccountRecovery($pb.ClientContext? ctx, AssistedAccountRecoveryRequest request) =>
+    _client.invoke<AssistedAccountRecoveryResponse>(ctx, 'AccountAdminService', 'AssistedAccountRecovery', request, AssistedAccountRecoveryResponse())
+  ;
+  $async.Future<ForcePasswordResetResponse> forcePasswordReset($pb.ClientContext? ctx, ForcePasswordResetRequest request) =>
+    _client.invoke<ForcePasswordResetResponse>(ctx, 'AccountAdminService', 'ForcePasswordReset', request, ForcePasswordResetResponse())
+  ;
+  $async.Future<SendAccountActivationResponse> sendAccountActivation($pb.ClientContext? ctx, SendAccountActivationRequest request) =>
+    _client.invoke<SendAccountActivationResponse>(ctx, 'AccountAdminService', 'SendAccountActivation', request, SendAccountActivationResponse())
   ;
   $async.Future<SuspendAccountResponse> suspendAccount($pb.ClientContext? ctx, SuspendAccountRequest request) =>
     _client.invoke<SuspendAccountResponse>(ctx, 'AccountAdminService', 'SuspendAccount', request, SuspendAccountResponse())
@@ -4995,6 +5800,9 @@ class AccountAdminServiceApi {
   ;
   $async.Future<AccountAdminServiceClearAccountMFAFactorsResponse> clearAccountMFAFactors($pb.ClientContext? ctx, AccountAdminServiceClearAccountMFAFactorsRequest request) =>
     _client.invoke<AccountAdminServiceClearAccountMFAFactorsResponse>(ctx, 'AccountAdminService', 'ClearAccountMFAFactors', request, AccountAdminServiceClearAccountMFAFactorsResponse())
+  ;
+  $async.Future<AccountAdminServiceListRecoveryEventsResponse> listRecoveryEvents($pb.ClientContext? ctx, AccountAdminServiceListRecoveryEventsRequest request) =>
+    _client.invoke<AccountAdminServiceListRecoveryEventsResponse>(ctx, 'AccountAdminService', 'ListRecoveryEvents', request, AccountAdminServiceListRecoveryEventsResponse())
   ;
 }
 

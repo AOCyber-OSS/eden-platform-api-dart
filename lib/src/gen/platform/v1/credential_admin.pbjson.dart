@@ -175,6 +175,7 @@ const CredentialAdminServiceRotateApiKeyRequest$json = {
     {'1': 'tenant_id', '3': 1, '4': 1, '5': 9, '10': 'tenantId'},
     {'1': 'api_key_id', '3': 2, '4': 1, '5': 9, '10': 'apiKeyId'},
     {'1': 'reason', '3': 3, '4': 1, '5': 9, '10': 'reason'},
+    {'1': 'expires_at', '3': 4, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'expiresAt'},
   ],
 };
 
@@ -182,7 +183,8 @@ const CredentialAdminServiceRotateApiKeyRequest$json = {
 final $typed_data.Uint8List credentialAdminServiceRotateApiKeyRequestDescriptor = $convert.base64Decode(
     'CilDcmVkZW50aWFsQWRtaW5TZXJ2aWNlUm90YXRlQXBpS2V5UmVxdWVzdBIbCgl0ZW5hbnRfaW'
     'QYASABKAlSCHRlbmFudElkEhwKCmFwaV9rZXlfaWQYAiABKAlSCGFwaUtleUlkEhYKBnJlYXNv'
-    'bhgDIAEoCVIGcmVhc29u');
+    'bhgDIAEoCVIGcmVhc29uEjkKCmV4cGlyZXNfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVG'
+    'ltZXN0YW1wUglleHBpcmVzQXQ=');
 
 @$core.Deprecated('Use credentialAdminServiceRotateApiKeyResponseDescriptor instead')
 const CredentialAdminServiceRotateApiKeyResponse$json = {

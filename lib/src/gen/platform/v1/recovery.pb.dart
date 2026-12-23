@@ -14,7 +14,7 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import '../../google/protobuf/timestamp.pb.dart' as $1;
+import '../../google/protobuf/timestamp.pb.dart' as $0;
 
 /// SelfRecoveryServiceRequestRecoveryRequest carries the tenant slug + the
 /// email entered by the user. Email enumeration defense: the server returns
@@ -217,7 +217,7 @@ class SelfRecoveryServiceConsumeRecoveryTokenResponse extends $pb.GeneratedMessa
   factory SelfRecoveryServiceConsumeRecoveryTokenResponse({
     $core.bool? success,
     $core.String? loginSessionToken,
-    $1.Timestamp? expiresAt,
+    $0.Timestamp? expiresAt,
     $core.String? returnUrl,
   }) {
     final $result = create();
@@ -242,7 +242,7 @@ class SelfRecoveryServiceConsumeRecoveryTokenResponse extends $pb.GeneratedMessa
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'SelfRecoveryServiceConsumeRecoveryTokenResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
     ..aOB(1, _omitFieldNames ? '' : 'success')
     ..aOS(2, _omitFieldNames ? '' : 'loginSessionToken')
-    ..aOM<$1.Timestamp>(3, _omitFieldNames ? '' : 'expiresAt', subBuilder: $1.Timestamp.create)
+    ..aOM<$0.Timestamp>(3, _omitFieldNames ? '' : 'expiresAt', subBuilder: $0.Timestamp.create)
     ..aOS(4, _omitFieldNames ? '' : 'returnUrl')
     ..hasRequiredFields = false
   ;
@@ -287,15 +287,15 @@ class SelfRecoveryServiceConsumeRecoveryTokenResponse extends $pb.GeneratedMessa
   void clearLoginSessionToken() => clearField(2);
 
   @$pb.TagNumber(3)
-  $1.Timestamp get expiresAt => $_getN(2);
+  $0.Timestamp get expiresAt => $_getN(2);
   @$pb.TagNumber(3)
-  set expiresAt($1.Timestamp v) { setField(3, v); }
+  set expiresAt($0.Timestamp v) { setField(3, v); }
   @$pb.TagNumber(3)
   $core.bool hasExpiresAt() => $_has(2);
   @$pb.TagNumber(3)
   void clearExpiresAt() => clearField(3);
   @$pb.TagNumber(3)
-  $1.Timestamp ensureExpiresAt() => $_ensure(2);
+  $0.Timestamp ensureExpiresAt() => $_ensure(2);
 
   ///  return_url is where the portal should send the user now that the password
   ///  is set. It is computed ENTIRELY BY THE SERVER: the issuer looks up the

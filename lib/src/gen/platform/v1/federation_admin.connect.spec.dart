@@ -186,4 +186,25 @@ abstract final class FederationAdminService {
     platformv1federation_admin.FederationAdminServiceRegisterDownstreamClientRequest.new,
     platformv1federation_admin.FederationAdminServiceRegisterDownstreamClientResponse.new,
   );
+
+  /// AddClientIdPOption enables an (OAuth client, external IdP) pairing so the
+  /// IdP is offered in that client's /authorize IdP picker. Idempotent on the
+  /// (client_id, idp_id) pair. The response carries the resulting option with
+  /// enabled = true.
+  static const addClientIdPOption = connect.Spec(
+    '/$name/AddClientIdPOption',
+    connect.StreamType.unary,
+    platformv1federation_admin.FederationAdminServiceAddClientIdPOptionRequest.new,
+    platformv1federation_admin.FederationAdminServiceAddClientIdPOptionResponse.new,
+  );
+
+  /// RemoveClientIdPOption DISABLES (enabled = false — it does NOT delete the
+  /// row, preserving the admin audit trail) an (OAuth client, external IdP)
+  /// pairing. The response carries the option with enabled = false.
+  static const removeClientIdPOption = connect.Spec(
+    '/$name/RemoveClientIdPOption',
+    connect.StreamType.unary,
+    platformv1federation_admin.FederationAdminServiceRemoveClientIdPOptionRequest.new,
+    platformv1federation_admin.FederationAdminServiceRemoveClientIdPOptionResponse.new,
+  );
 }

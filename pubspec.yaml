@@ -1,6 +1,6 @@
 name: eden_platform_api_dart
 description: Generated Dart clients and protobuf models for Eden platform services.
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 
 environment:

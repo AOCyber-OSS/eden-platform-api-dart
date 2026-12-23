@@ -26,6 +26,9 @@ abstract class AccountAdminServiceBase extends $pb.GeneratedService {
   $async.Future<$15.GetAccountResponse> getAccount($pb.ServerContext ctx, $15.GetAccountRequest request);
   $async.Future<$15.ListAccountsResponse> listAccounts($pb.ServerContext ctx, $15.ListAccountsRequest request);
   $async.Future<$15.UpdateAccountResponse> updateAccount($pb.ServerContext ctx, $15.UpdateAccountRequest request);
+  $async.Future<$15.AssistedAccountRecoveryResponse> assistedAccountRecovery($pb.ServerContext ctx, $15.AssistedAccountRecoveryRequest request);
+  $async.Future<$15.ForcePasswordResetResponse> forcePasswordReset($pb.ServerContext ctx, $15.ForcePasswordResetRequest request);
+  $async.Future<$15.SendAccountActivationResponse> sendAccountActivation($pb.ServerContext ctx, $15.SendAccountActivationRequest request);
   $async.Future<$15.SuspendAccountResponse> suspendAccount($pb.ServerContext ctx, $15.SuspendAccountRequest request);
   $async.Future<$15.RecoverAccountResponse> recoverAccount($pb.ServerContext ctx, $15.RecoverAccountRequest request);
   $async.Future<$15.DeprovisionAccountResponse> deprovisionAccount($pb.ServerContext ctx, $15.DeprovisionAccountRequest request);
@@ -47,6 +50,7 @@ abstract class AccountAdminServiceBase extends $pb.GeneratedService {
   $async.Future<$15.AccountAdminServiceSubmitRecertificationDecisionResponse> submitRecertificationDecision($pb.ServerContext ctx, $15.AccountAdminServiceSubmitRecertificationDecisionRequest request);
   $async.Future<$15.AccountAdminServiceGetRecertificationHistoryResponse> getRecertificationHistory($pb.ServerContext ctx, $15.AccountAdminServiceGetRecertificationHistoryRequest request);
   $async.Future<$15.AccountAdminServiceClearAccountMFAFactorsResponse> clearAccountMFAFactors($pb.ServerContext ctx, $15.AccountAdminServiceClearAccountMFAFactorsRequest request);
+  $async.Future<$15.AccountAdminServiceListRecoveryEventsResponse> listRecoveryEvents($pb.ServerContext ctx, $15.AccountAdminServiceListRecoveryEventsRequest request);
 
   $pb.GeneratedMessage createRequest($core.String methodName) {
     switch (methodName) {
@@ -55,6 +59,9 @@ abstract class AccountAdminServiceBase extends $pb.GeneratedService {
       case 'GetAccount': return $15.GetAccountRequest();
       case 'ListAccounts': return $15.ListAccountsRequest();
       case 'UpdateAccount': return $15.UpdateAccountRequest();
+      case 'AssistedAccountRecovery': return $15.AssistedAccountRecoveryRequest();
+      case 'ForcePasswordReset': return $15.ForcePasswordResetRequest();
+      case 'SendAccountActivation': return $15.SendAccountActivationRequest();
       case 'SuspendAccount': return $15.SuspendAccountRequest();
       case 'RecoverAccount': return $15.RecoverAccountRequest();
       case 'DeprovisionAccount': return $15.DeprovisionAccountRequest();
@@ -76,6 +83,7 @@ abstract class AccountAdminServiceBase extends $pb.GeneratedService {
       case 'SubmitRecertificationDecision': return $15.AccountAdminServiceSubmitRecertificationDecisionRequest();
       case 'GetRecertificationHistory': return $15.AccountAdminServiceGetRecertificationHistoryRequest();
       case 'ClearAccountMFAFactors': return $15.AccountAdminServiceClearAccountMFAFactorsRequest();
+      case 'ListRecoveryEvents': return $15.AccountAdminServiceListRecoveryEventsRequest();
       default: throw $core.ArgumentError('Unknown method: $methodName');
     }
   }
@@ -87,6 +95,9 @@ abstract class AccountAdminServiceBase extends $pb.GeneratedService {
       case 'GetAccount': return this.getAccount(ctx, request as $15.GetAccountRequest);
       case 'ListAccounts': return this.listAccounts(ctx, request as $15.ListAccountsRequest);
       case 'UpdateAccount': return this.updateAccount(ctx, request as $15.UpdateAccountRequest);
+      case 'AssistedAccountRecovery': return this.assistedAccountRecovery(ctx, request as $15.AssistedAccountRecoveryRequest);
+      case 'ForcePasswordReset': return this.forcePasswordReset(ctx, request as $15.ForcePasswordResetRequest);
+      case 'SendAccountActivation': return this.sendAccountActivation(ctx, request as $15.SendAccountActivationRequest);
       case 'SuspendAccount': return this.suspendAccount(ctx, request as $15.SuspendAccountRequest);
       case 'RecoverAccount': return this.recoverAccount(ctx, request as $15.RecoverAccountRequest);
       case 'DeprovisionAccount': return this.deprovisionAccount(ctx, request as $15.DeprovisionAccountRequest);
@@ -108,6 +119,7 @@ abstract class AccountAdminServiceBase extends $pb.GeneratedService {
       case 'SubmitRecertificationDecision': return this.submitRecertificationDecision(ctx, request as $15.AccountAdminServiceSubmitRecertificationDecisionRequest);
       case 'GetRecertificationHistory': return this.getRecertificationHistory(ctx, request as $15.AccountAdminServiceGetRecertificationHistoryRequest);
       case 'ClearAccountMFAFactors': return this.clearAccountMFAFactors(ctx, request as $15.AccountAdminServiceClearAccountMFAFactorsRequest);
+      case 'ListRecoveryEvents': return this.listRecoveryEvents(ctx, request as $15.AccountAdminServiceListRecoveryEventsRequest);
       default: throw $core.ArgumentError('Unknown method: $methodName');
     }
   }

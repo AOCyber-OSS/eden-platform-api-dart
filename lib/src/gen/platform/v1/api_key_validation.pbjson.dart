@@ -37,6 +37,8 @@ const ApiKeyValidationServiceValidateApiKeyResponse$json = {
     {'1': 'tenant_id', '3': 4, '4': 1, '5': 9, '10': 'tenantId'},
     {'1': 'scopes', '3': 5, '4': 3, '5': 9, '10': 'scopes'},
     {'1': 'reason', '3': 6, '4': 1, '5': 9, '10': 'reason'},
+    {'1': 'identity_id', '3': 7, '4': 1, '5': 9, '10': 'identityId'},
+    {'1': 'tenant_slug', '3': 8, '4': 1, '5': 9, '10': 'tenantSlug'},
   ],
 };
 
@@ -45,7 +47,8 @@ final $typed_data.Uint8List apiKeyValidationServiceValidateApiKeyResponseDescrip
     'Ci1BcGlLZXlWYWxpZGF0aW9uU2VydmljZVZhbGlkYXRlQXBpS2V5UmVzcG9uc2USFAoFdmFsaW'
     'QYASABKAhSBXZhbGlkEhwKCmFwaV9rZXlfaWQYAiABKAlSCGFwaUtleUlkEh0KCmFjY291bnRf'
     'aWQYAyABKAlSCWFjY291bnRJZBIbCgl0ZW5hbnRfaWQYBCABKAlSCHRlbmFudElkEhYKBnNjb3'
-    'BlcxgFIAMoCVIGc2NvcGVzEhYKBnJlYXNvbhgGIAEoCVIGcmVhc29u');
+    'BlcxgFIAMoCVIGc2NvcGVzEhYKBnJlYXNvbhgGIAEoCVIGcmVhc29uEh8KC2lkZW50aXR5X2lk'
+    'GAcgASgJUgppZGVudGl0eUlkEh8KC3RlbmFudF9zbHVnGAggASgJUgp0ZW5hbnRTbHVn');
 
 const $core.Map<$core.String, $core.dynamic> ApiKeyValidationServiceBase$json = {
   '1': 'ApiKeyValidationService',

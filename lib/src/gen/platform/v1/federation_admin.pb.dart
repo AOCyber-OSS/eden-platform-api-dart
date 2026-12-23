@@ -2551,6 +2551,334 @@ class FederationAdminServiceRegisterDownstreamClientResponse extends $pb.Generat
   void clearClientSecret() => clearField(2);
 }
 
+/// ClientIdPOption is the (OAuth client, external IdP) pairing that controls
+/// whether a given IdP is offered in a client's /authorize IdP picker.
+/// RemoveClientIdPOption returns this with enabled = false (disable, not
+/// delete) to preserve the admin audit trail.
+class ClientIdPOption extends $pb.GeneratedMessage {
+  factory ClientIdPOption({
+    $core.String? id,
+    $core.String? clientId,
+    $core.String? idpId,
+    $core.bool? enabled,
+  }) {
+    final $result = create();
+    if (id != null) {
+      $result.id = id;
+    }
+    if (clientId != null) {
+      $result.clientId = clientId;
+    }
+    if (idpId != null) {
+      $result.idpId = idpId;
+    }
+    if (enabled != null) {
+      $result.enabled = enabled;
+    }
+    return $result;
+  }
+  ClientIdPOption._() : super();
+  factory ClientIdPOption.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ClientIdPOption.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ClientIdPOption', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'clientId')
+    ..aOS(3, _omitFieldNames ? '' : 'idpId')
+    ..aOB(4, _omitFieldNames ? '' : 'enabled')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  ClientIdPOption clone() => ClientIdPOption()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  ClientIdPOption copyWith(void Function(ClientIdPOption) updates) => super.copyWith((message) => updates(message as ClientIdPOption)) as ClientIdPOption;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ClientIdPOption create() => ClientIdPOption._();
+  ClientIdPOption createEmptyInstance() => create();
+  static $pb.PbList<ClientIdPOption> createRepeated() => $pb.PbList<ClientIdPOption>();
+  @$core.pragma('dart2js:noInline')
+  static ClientIdPOption getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ClientIdPOption>(create);
+  static ClientIdPOption? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get clientId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set clientId($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasClientId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearClientId() => clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get idpId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set idpId($core.String v) { $_setString(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasIdpId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearIdpId() => clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get enabled => $_getBF(3);
+  @$pb.TagNumber(4)
+  set enabled($core.bool v) { $_setBool(3, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasEnabled() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEnabled() => clearField(4);
+}
+
+class FederationAdminServiceAddClientIdPOptionRequest extends $pb.GeneratedMessage {
+  factory FederationAdminServiceAddClientIdPOptionRequest({
+    $core.String? clientId,
+    $core.String? idpId,
+  }) {
+    final $result = create();
+    if (clientId != null) {
+      $result.clientId = clientId;
+    }
+    if (idpId != null) {
+      $result.idpId = idpId;
+    }
+    return $result;
+  }
+  FederationAdminServiceAddClientIdPOptionRequest._() : super();
+  factory FederationAdminServiceAddClientIdPOptionRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FederationAdminServiceAddClientIdPOptionRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FederationAdminServiceAddClientIdPOptionRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'clientId')
+    ..aOS(2, _omitFieldNames ? '' : 'idpId')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FederationAdminServiceAddClientIdPOptionRequest clone() => FederationAdminServiceAddClientIdPOptionRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FederationAdminServiceAddClientIdPOptionRequest copyWith(void Function(FederationAdminServiceAddClientIdPOptionRequest) updates) => super.copyWith((message) => updates(message as FederationAdminServiceAddClientIdPOptionRequest)) as FederationAdminServiceAddClientIdPOptionRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FederationAdminServiceAddClientIdPOptionRequest create() => FederationAdminServiceAddClientIdPOptionRequest._();
+  FederationAdminServiceAddClientIdPOptionRequest createEmptyInstance() => create();
+  static $pb.PbList<FederationAdminServiceAddClientIdPOptionRequest> createRepeated() => $pb.PbList<FederationAdminServiceAddClientIdPOptionRequest>();
+  @$core.pragma('dart2js:noInline')
+  static FederationAdminServiceAddClientIdPOptionRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FederationAdminServiceAddClientIdPOptionRequest>(create);
+  static FederationAdminServiceAddClientIdPOptionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get clientId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set clientId($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasClientId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClientId() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get idpId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set idpId($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasIdpId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIdpId() => clearField(2);
+}
+
+class FederationAdminServiceAddClientIdPOptionResponse extends $pb.GeneratedMessage {
+  factory FederationAdminServiceAddClientIdPOptionResponse({
+    ClientIdPOption? option,
+  }) {
+    final $result = create();
+    if (option != null) {
+      $result.option = option;
+    }
+    return $result;
+  }
+  FederationAdminServiceAddClientIdPOptionResponse._() : super();
+  factory FederationAdminServiceAddClientIdPOptionResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FederationAdminServiceAddClientIdPOptionResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FederationAdminServiceAddClientIdPOptionResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOM<ClientIdPOption>(1, _omitFieldNames ? '' : 'option', subBuilder: ClientIdPOption.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FederationAdminServiceAddClientIdPOptionResponse clone() => FederationAdminServiceAddClientIdPOptionResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FederationAdminServiceAddClientIdPOptionResponse copyWith(void Function(FederationAdminServiceAddClientIdPOptionResponse) updates) => super.copyWith((message) => updates(message as FederationAdminServiceAddClientIdPOptionResponse)) as FederationAdminServiceAddClientIdPOptionResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FederationAdminServiceAddClientIdPOptionResponse create() => FederationAdminServiceAddClientIdPOptionResponse._();
+  FederationAdminServiceAddClientIdPOptionResponse createEmptyInstance() => create();
+  static $pb.PbList<FederationAdminServiceAddClientIdPOptionResponse> createRepeated() => $pb.PbList<FederationAdminServiceAddClientIdPOptionResponse>();
+  @$core.pragma('dart2js:noInline')
+  static FederationAdminServiceAddClientIdPOptionResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FederationAdminServiceAddClientIdPOptionResponse>(create);
+  static FederationAdminServiceAddClientIdPOptionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ClientIdPOption get option => $_getN(0);
+  @$pb.TagNumber(1)
+  set option(ClientIdPOption v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasOption() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOption() => clearField(1);
+  @$pb.TagNumber(1)
+  ClientIdPOption ensureOption() => $_ensure(0);
+}
+
+class FederationAdminServiceRemoveClientIdPOptionRequest extends $pb.GeneratedMessage {
+  factory FederationAdminServiceRemoveClientIdPOptionRequest({
+    $core.String? clientId,
+    $core.String? idpId,
+  }) {
+    final $result = create();
+    if (clientId != null) {
+      $result.clientId = clientId;
+    }
+    if (idpId != null) {
+      $result.idpId = idpId;
+    }
+    return $result;
+  }
+  FederationAdminServiceRemoveClientIdPOptionRequest._() : super();
+  factory FederationAdminServiceRemoveClientIdPOptionRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FederationAdminServiceRemoveClientIdPOptionRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FederationAdminServiceRemoveClientIdPOptionRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'clientId')
+    ..aOS(2, _omitFieldNames ? '' : 'idpId')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FederationAdminServiceRemoveClientIdPOptionRequest clone() => FederationAdminServiceRemoveClientIdPOptionRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FederationAdminServiceRemoveClientIdPOptionRequest copyWith(void Function(FederationAdminServiceRemoveClientIdPOptionRequest) updates) => super.copyWith((message) => updates(message as FederationAdminServiceRemoveClientIdPOptionRequest)) as FederationAdminServiceRemoveClientIdPOptionRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FederationAdminServiceRemoveClientIdPOptionRequest create() => FederationAdminServiceRemoveClientIdPOptionRequest._();
+  FederationAdminServiceRemoveClientIdPOptionRequest createEmptyInstance() => create();
+  static $pb.PbList<FederationAdminServiceRemoveClientIdPOptionRequest> createRepeated() => $pb.PbList<FederationAdminServiceRemoveClientIdPOptionRequest>();
+  @$core.pragma('dart2js:noInline')
+  static FederationAdminServiceRemoveClientIdPOptionRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FederationAdminServiceRemoveClientIdPOptionRequest>(create);
+  static FederationAdminServiceRemoveClientIdPOptionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get clientId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set clientId($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasClientId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClientId() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get idpId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set idpId($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasIdpId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIdpId() => clearField(2);
+}
+
+class FederationAdminServiceRemoveClientIdPOptionResponse extends $pb.GeneratedMessage {
+  factory FederationAdminServiceRemoveClientIdPOptionResponse({
+    ClientIdPOption? option,
+  }) {
+    final $result = create();
+    if (option != null) {
+      $result.option = option;
+    }
+    return $result;
+  }
+  FederationAdminServiceRemoveClientIdPOptionResponse._() : super();
+  factory FederationAdminServiceRemoveClientIdPOptionResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FederationAdminServiceRemoveClientIdPOptionResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FederationAdminServiceRemoveClientIdPOptionResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOM<ClientIdPOption>(1, _omitFieldNames ? '' : 'option', subBuilder: ClientIdPOption.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FederationAdminServiceRemoveClientIdPOptionResponse clone() => FederationAdminServiceRemoveClientIdPOptionResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FederationAdminServiceRemoveClientIdPOptionResponse copyWith(void Function(FederationAdminServiceRemoveClientIdPOptionResponse) updates) => super.copyWith((message) => updates(message as FederationAdminServiceRemoveClientIdPOptionResponse)) as FederationAdminServiceRemoveClientIdPOptionResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FederationAdminServiceRemoveClientIdPOptionResponse create() => FederationAdminServiceRemoveClientIdPOptionResponse._();
+  FederationAdminServiceRemoveClientIdPOptionResponse createEmptyInstance() => create();
+  static $pb.PbList<FederationAdminServiceRemoveClientIdPOptionResponse> createRepeated() => $pb.PbList<FederationAdminServiceRemoveClientIdPOptionResponse>();
+  @$core.pragma('dart2js:noInline')
+  static FederationAdminServiceRemoveClientIdPOptionResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FederationAdminServiceRemoveClientIdPOptionResponse>(create);
+  static FederationAdminServiceRemoveClientIdPOptionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ClientIdPOption get option => $_getN(0);
+  @$pb.TagNumber(1)
+  set option(ClientIdPOption v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasOption() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOption() => clearField(1);
+  @$pb.TagNumber(1)
+  ClientIdPOption ensureOption() => $_ensure(0);
+}
+
 class FederationAdminServiceApi {
   $pb.RpcClient _client;
   FederationAdminServiceApi(this._client);
@@ -2602,6 +2930,12 @@ class FederationAdminServiceApi {
   ;
   $async.Future<FederationAdminServiceRegisterDownstreamClientResponse> registerDownstreamClient($pb.ClientContext? ctx, FederationAdminServiceRegisterDownstreamClientRequest request) =>
     _client.invoke<FederationAdminServiceRegisterDownstreamClientResponse>(ctx, 'FederationAdminService', 'RegisterDownstreamClient', request, FederationAdminServiceRegisterDownstreamClientResponse())
+  ;
+  $async.Future<FederationAdminServiceAddClientIdPOptionResponse> addClientIdPOption($pb.ClientContext? ctx, FederationAdminServiceAddClientIdPOptionRequest request) =>
+    _client.invoke<FederationAdminServiceAddClientIdPOptionResponse>(ctx, 'FederationAdminService', 'AddClientIdPOption', request, FederationAdminServiceAddClientIdPOptionResponse())
+  ;
+  $async.Future<FederationAdminServiceRemoveClientIdPOptionResponse> removeClientIdPOption($pb.ClientContext? ctx, FederationAdminServiceRemoveClientIdPOptionRequest request) =>
+    _client.invoke<FederationAdminServiceRemoveClientIdPOptionResponse>(ctx, 'FederationAdminService', 'RemoveClientIdPOption', request, FederationAdminServiceRemoveClientIdPOptionResponse())
   ;
 }
 

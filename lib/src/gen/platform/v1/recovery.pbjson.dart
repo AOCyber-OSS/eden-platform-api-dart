@@ -13,7 +13,7 @@ import 'dart:convert' as $convert;
 import 'dart:core' as $core;
 import 'dart:typed_data' as $typed_data;
 
-import '../../google/protobuf/timestamp.pbjson.dart' as $1;
+import '../../google/protobuf/timestamp.pbjson.dart' as $0;
 
 @$core.Deprecated('Use selfRecoveryServiceRequestRecoveryRequestDescriptor instead')
 const SelfRecoveryServiceRequestRecoveryRequest$json = {
@@ -86,7 +86,7 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>> SelfRecove
   '.platform.v1.SelfRecoveryServiceRequestRecoveryResponse': SelfRecoveryServiceRequestRecoveryResponse$json,
   '.platform.v1.SelfRecoveryServiceConsumeRecoveryTokenRequest': SelfRecoveryServiceConsumeRecoveryTokenRequest$json,
   '.platform.v1.SelfRecoveryServiceConsumeRecoveryTokenResponse': SelfRecoveryServiceConsumeRecoveryTokenResponse$json,
-  '.google.protobuf.Timestamp': $1.Timestamp$json,
+  '.google.protobuf.Timestamp': $0.Timestamp$json,
 };
 
 /// Descriptor for `SelfRecoveryService`. Decode as a `google.protobuf.ServiceDescriptorProto`.

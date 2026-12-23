@@ -15,6 +15,24 @@ import 'dart:typed_data' as $typed_data;
 
 import '../../google/protobuf/timestamp.pbjson.dart' as $0;
 
+@$core.Deprecated('Use authMethodDescriptor instead')
+const AuthMethod$json = {
+  '1': 'AuthMethod',
+  '2': [
+    {'1': 'AUTH_METHOD_UNSPECIFIED', '2': 0},
+    {'1': 'AUTH_METHOD_PASSWORD', '2': 1},
+    {'1': 'AUTH_METHOD_FEDERATED', '2': 2},
+    {'1': 'AUTH_METHOD_SSO', '2': 3},
+    {'1': 'AUTH_METHOD_PASSKEY', '2': 4},
+  ],
+};
+
+/// Descriptor for `AuthMethod`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List authMethodDescriptor = $convert.base64Decode(
+    'CgpBdXRoTWV0aG9kEhsKF0FVVEhfTUVUSE9EX1VOU1BFQ0lGSUVEEAASGAoUQVVUSF9NRVRIT0'
+    'RfUEFTU1dPUkQQARIZChVBVVRIX01FVEhPRF9GRURFUkFURUQQAhITCg9BVVRIX01FVEhPRF9T'
+    'U08QAxIXChNBVVRIX01FVEhPRF9QQVNTS0VZEAQ=');
+
 @$core.Deprecated('Use resolveStatusDescriptor instead')
 const ResolveStatus$json = {
   '1': 'ResolveStatus',
@@ -113,13 +131,15 @@ const ResolveWorkspace$json = {
   '2': [
     {'1': 'tenant_id', '3': 1, '4': 1, '5': 9, '10': 'tenantId'},
     {'1': 'display_name', '3': 2, '4': 1, '5': 9, '10': 'displayName'},
+    {'1': 'auth_methods', '3': 3, '4': 3, '5': 14, '6': '.platform.v1.AuthMethod', '10': 'authMethods'},
   ],
 };
 
 /// Descriptor for `ResolveWorkspace`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List resolveWorkspaceDescriptor = $convert.base64Decode(
     'ChBSZXNvbHZlV29ya3NwYWNlEhsKCXRlbmFudF9pZBgBIAEoCVIIdGVuYW50SWQSIQoMZGlzcG'
-    'xheV9uYW1lGAIgASgJUgtkaXNwbGF5TmFtZQ==');
+    'xheV9uYW1lGAIgASgJUgtkaXNwbGF5TmFtZRI6CgxhdXRoX21ldGhvZHMYAyADKA4yFy5wbGF0'
+    'Zm9ybS52MS5BdXRoTWV0aG9kUgthdXRoTWV0aG9kcw==');
 
 @$core.Deprecated('Use resolveWorkspacesByEmailResponseDescriptor instead')
 const ResolveWorkspacesByEmailResponse$json = {

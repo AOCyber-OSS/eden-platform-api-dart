@@ -621,6 +621,117 @@ class ApiKeySummary extends $pb.GeneratedMessage {
   $0.Timestamp ensureLastUsedAt() => $_ensure(6);
 }
 
+/// IdPLink is one external-IdP login method linked to the caller's global
+/// identity (Obj 14). idp_subject + idp_email are the values the IdP asserted
+/// at link time (recorded on the link row, never promoted to the identity).
+/// created_at is an RFC3339 string — the link rows are global (no per-tenant
+/// timestamptz coercion the portal would need to localize differently).
+class IdPLink extends $pb.GeneratedMessage {
+  factory IdPLink({
+    $core.String? externalIdpId,
+    $core.String? idpName,
+    $core.String? idpSubject,
+    $core.String? idpEmail,
+    $core.String? createdAt,
+  }) {
+    final $result = create();
+    if (externalIdpId != null) {
+      $result.externalIdpId = externalIdpId;
+    }
+    if (idpName != null) {
+      $result.idpName = idpName;
+    }
+    if (idpSubject != null) {
+      $result.idpSubject = idpSubject;
+    }
+    if (idpEmail != null) {
+      $result.idpEmail = idpEmail;
+    }
+    if (createdAt != null) {
+      $result.createdAt = createdAt;
+    }
+    return $result;
+  }
+  IdPLink._() : super();
+  factory IdPLink.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory IdPLink.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'IdPLink', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'externalIdpId')
+    ..aOS(2, _omitFieldNames ? '' : 'idpName')
+    ..aOS(3, _omitFieldNames ? '' : 'idpSubject')
+    ..aOS(4, _omitFieldNames ? '' : 'idpEmail')
+    ..aOS(5, _omitFieldNames ? '' : 'createdAt')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  IdPLink clone() => IdPLink()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  IdPLink copyWith(void Function(IdPLink) updates) => super.copyWith((message) => updates(message as IdPLink)) as IdPLink;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static IdPLink create() => IdPLink._();
+  IdPLink createEmptyInstance() => create();
+  static $pb.PbList<IdPLink> createRepeated() => $pb.PbList<IdPLink>();
+  @$core.pragma('dart2js:noInline')
+  static IdPLink getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<IdPLink>(create);
+  static IdPLink? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get externalIdpId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set externalIdpId($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasExternalIdpId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearExternalIdpId() => clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get idpName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set idpName($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasIdpName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIdpName() => clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get idpSubject => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set idpSubject($core.String v) { $_setString(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasIdpSubject() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearIdpSubject() => clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get idpEmail => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set idpEmail($core.String v) { $_setString(3, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasIdpEmail() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearIdpEmail() => clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get createdAt => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set createdAt($core.String v) { $_setString(4, v); }
+  @$pb.TagNumber(5)
+  $core.bool hasCreatedAt() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCreatedAt() => clearField(5);
+}
+
 class AccountSelfServiceGetMyProfileRequest extends $pb.GeneratedMessage {
   factory AccountSelfServiceGetMyProfileRequest() => create();
   AccountSelfServiceGetMyProfileRequest._() : super();
@@ -1208,6 +1319,177 @@ class AccountSelfServiceRevokeMyApiKeyResponse extends $pb.GeneratedMessage {
   static AccountSelfServiceRevokeMyApiKeyResponse? _defaultInstance;
 }
 
+class AccountSelfServiceListMyIdPLinksRequest extends $pb.GeneratedMessage {
+  factory AccountSelfServiceListMyIdPLinksRequest() => create();
+  AccountSelfServiceListMyIdPLinksRequest._() : super();
+  factory AccountSelfServiceListMyIdPLinksRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory AccountSelfServiceListMyIdPLinksRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AccountSelfServiceListMyIdPLinksRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  AccountSelfServiceListMyIdPLinksRequest clone() => AccountSelfServiceListMyIdPLinksRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  AccountSelfServiceListMyIdPLinksRequest copyWith(void Function(AccountSelfServiceListMyIdPLinksRequest) updates) => super.copyWith((message) => updates(message as AccountSelfServiceListMyIdPLinksRequest)) as AccountSelfServiceListMyIdPLinksRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AccountSelfServiceListMyIdPLinksRequest create() => AccountSelfServiceListMyIdPLinksRequest._();
+  AccountSelfServiceListMyIdPLinksRequest createEmptyInstance() => create();
+  static $pb.PbList<AccountSelfServiceListMyIdPLinksRequest> createRepeated() => $pb.PbList<AccountSelfServiceListMyIdPLinksRequest>();
+  @$core.pragma('dart2js:noInline')
+  static AccountSelfServiceListMyIdPLinksRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountSelfServiceListMyIdPLinksRequest>(create);
+  static AccountSelfServiceListMyIdPLinksRequest? _defaultInstance;
+}
+
+class ListMyIdPLinksResponse extends $pb.GeneratedMessage {
+  factory ListMyIdPLinksResponse({
+    $core.Iterable<IdPLink>? links,
+  }) {
+    final $result = create();
+    if (links != null) {
+      $result.links.addAll(links);
+    }
+    return $result;
+  }
+  ListMyIdPLinksResponse._() : super();
+  factory ListMyIdPLinksResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ListMyIdPLinksResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ListMyIdPLinksResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..pc<IdPLink>(1, _omitFieldNames ? '' : 'links', $pb.PbFieldType.PM, subBuilder: IdPLink.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  ListMyIdPLinksResponse clone() => ListMyIdPLinksResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  ListMyIdPLinksResponse copyWith(void Function(ListMyIdPLinksResponse) updates) => super.copyWith((message) => updates(message as ListMyIdPLinksResponse)) as ListMyIdPLinksResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ListMyIdPLinksResponse create() => ListMyIdPLinksResponse._();
+  ListMyIdPLinksResponse createEmptyInstance() => create();
+  static $pb.PbList<ListMyIdPLinksResponse> createRepeated() => $pb.PbList<ListMyIdPLinksResponse>();
+  @$core.pragma('dart2js:noInline')
+  static ListMyIdPLinksResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ListMyIdPLinksResponse>(create);
+  static ListMyIdPLinksResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.List<IdPLink> get links => $_getList(0);
+}
+
+class AccountSelfServiceUnlinkMyIdPRequest extends $pb.GeneratedMessage {
+  factory AccountSelfServiceUnlinkMyIdPRequest({
+    $core.String? externalIdpId,
+  }) {
+    final $result = create();
+    if (externalIdpId != null) {
+      $result.externalIdpId = externalIdpId;
+    }
+    return $result;
+  }
+  AccountSelfServiceUnlinkMyIdPRequest._() : super();
+  factory AccountSelfServiceUnlinkMyIdPRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory AccountSelfServiceUnlinkMyIdPRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AccountSelfServiceUnlinkMyIdPRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'externalIdpId')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  AccountSelfServiceUnlinkMyIdPRequest clone() => AccountSelfServiceUnlinkMyIdPRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  AccountSelfServiceUnlinkMyIdPRequest copyWith(void Function(AccountSelfServiceUnlinkMyIdPRequest) updates) => super.copyWith((message) => updates(message as AccountSelfServiceUnlinkMyIdPRequest)) as AccountSelfServiceUnlinkMyIdPRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AccountSelfServiceUnlinkMyIdPRequest create() => AccountSelfServiceUnlinkMyIdPRequest._();
+  AccountSelfServiceUnlinkMyIdPRequest createEmptyInstance() => create();
+  static $pb.PbList<AccountSelfServiceUnlinkMyIdPRequest> createRepeated() => $pb.PbList<AccountSelfServiceUnlinkMyIdPRequest>();
+  @$core.pragma('dart2js:noInline')
+  static AccountSelfServiceUnlinkMyIdPRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountSelfServiceUnlinkMyIdPRequest>(create);
+  static AccountSelfServiceUnlinkMyIdPRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get externalIdpId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set externalIdpId($core.String v) { $_setString(0, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasExternalIdpId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearExternalIdpId() => clearField(1);
+}
+
+class AccountSelfServiceUnlinkMyIdPResponse extends $pb.GeneratedMessage {
+  factory AccountSelfServiceUnlinkMyIdPResponse({
+    $core.Iterable<IdPLink>? remaining,
+  }) {
+    final $result = create();
+    if (remaining != null) {
+      $result.remaining.addAll(remaining);
+    }
+    return $result;
+  }
+  AccountSelfServiceUnlinkMyIdPResponse._() : super();
+  factory AccountSelfServiceUnlinkMyIdPResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory AccountSelfServiceUnlinkMyIdPResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'AccountSelfServiceUnlinkMyIdPResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
+    ..pc<IdPLink>(1, _omitFieldNames ? '' : 'remaining', $pb.PbFieldType.PM, subBuilder: IdPLink.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  AccountSelfServiceUnlinkMyIdPResponse clone() => AccountSelfServiceUnlinkMyIdPResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  AccountSelfServiceUnlinkMyIdPResponse copyWith(void Function(AccountSelfServiceUnlinkMyIdPResponse) updates) => super.copyWith((message) => updates(message as AccountSelfServiceUnlinkMyIdPResponse)) as AccountSelfServiceUnlinkMyIdPResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static AccountSelfServiceUnlinkMyIdPResponse create() => AccountSelfServiceUnlinkMyIdPResponse._();
+  AccountSelfServiceUnlinkMyIdPResponse createEmptyInstance() => create();
+  static $pb.PbList<AccountSelfServiceUnlinkMyIdPResponse> createRepeated() => $pb.PbList<AccountSelfServiceUnlinkMyIdPResponse>();
+  @$core.pragma('dart2js:noInline')
+  static AccountSelfServiceUnlinkMyIdPResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AccountSelfServiceUnlinkMyIdPResponse>(create);
+  static AccountSelfServiceUnlinkMyIdPResponse? _defaultInstance;
+
+  /// remaining lists the caller's IdP links AFTER the unlink succeeds.
+  @$pb.TagNumber(1)
+  $core.List<IdPLink> get remaining => $_getList(0);
+}
+
 class AccountSelfServiceApi {
   $pb.RpcClient _client;
   AccountSelfServiceApi(this._client);
@@ -1235,6 +1517,12 @@ class AccountSelfServiceApi {
   ;
   $async.Future<AccountSelfServiceRevokeMyApiKeyResponse> revokeMyApiKey($pb.ClientContext? ctx, AccountSelfServiceRevokeMyApiKeyRequest request) =>
     _client.invoke<AccountSelfServiceRevokeMyApiKeyResponse>(ctx, 'AccountSelfService', 'RevokeMyApiKey', request, AccountSelfServiceRevokeMyApiKeyResponse())
+  ;
+  $async.Future<ListMyIdPLinksResponse> listMyIdPLinks($pb.ClientContext? ctx, AccountSelfServiceListMyIdPLinksRequest request) =>
+    _client.invoke<ListMyIdPLinksResponse>(ctx, 'AccountSelfService', 'ListMyIdPLinks', request, ListMyIdPLinksResponse())
+  ;
+  $async.Future<AccountSelfServiceUnlinkMyIdPResponse> unlinkMyIdP($pb.ClientContext? ctx, AccountSelfServiceUnlinkMyIdPRequest request) =>
+    _client.invoke<AccountSelfServiceUnlinkMyIdPResponse>(ctx, 'AccountSelfService', 'UnlinkMyIdP', request, AccountSelfServiceUnlinkMyIdPResponse())
   ;
 }
 

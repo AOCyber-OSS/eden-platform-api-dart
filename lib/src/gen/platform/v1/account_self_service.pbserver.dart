@@ -29,6 +29,8 @@ abstract class AccountSelfServiceBase extends $pb.GeneratedService {
   $async.Future<$2.AccountSelfServiceRevokeMyOAuthGrantResponse> revokeMyOAuthGrant($pb.ServerContext ctx, $2.AccountSelfServiceRevokeMyOAuthGrantRequest request);
   $async.Future<$2.ListMyApiKeysResponse> listMyApiKeys($pb.ServerContext ctx, $2.AccountSelfServiceListMyApiKeysRequest request);
   $async.Future<$2.AccountSelfServiceRevokeMyApiKeyResponse> revokeMyApiKey($pb.ServerContext ctx, $2.AccountSelfServiceRevokeMyApiKeyRequest request);
+  $async.Future<$2.ListMyIdPLinksResponse> listMyIdPLinks($pb.ServerContext ctx, $2.AccountSelfServiceListMyIdPLinksRequest request);
+  $async.Future<$2.AccountSelfServiceUnlinkMyIdPResponse> unlinkMyIdP($pb.ServerContext ctx, $2.AccountSelfServiceUnlinkMyIdPRequest request);
 
   $pb.GeneratedMessage createRequest($core.String methodName) {
     switch (methodName) {
@@ -40,6 +42,8 @@ abstract class AccountSelfServiceBase extends $pb.GeneratedService {
       case 'RevokeMyOAuthGrant': return $2.AccountSelfServiceRevokeMyOAuthGrantRequest();
       case 'ListMyApiKeys': return $2.AccountSelfServiceListMyApiKeysRequest();
       case 'RevokeMyApiKey': return $2.AccountSelfServiceRevokeMyApiKeyRequest();
+      case 'ListMyIdPLinks': return $2.AccountSelfServiceListMyIdPLinksRequest();
+      case 'UnlinkMyIdP': return $2.AccountSelfServiceUnlinkMyIdPRequest();
       default: throw $core.ArgumentError('Unknown method: $methodName');
     }
   }
@@ -54,6 +58,8 @@ abstract class AccountSelfServiceBase extends $pb.GeneratedService {
       case 'RevokeMyOAuthGrant': return this.revokeMyOAuthGrant(ctx, request as $2.AccountSelfServiceRevokeMyOAuthGrantRequest);
       case 'ListMyApiKeys': return this.listMyApiKeys(ctx, request as $2.AccountSelfServiceListMyApiKeysRequest);
       case 'RevokeMyApiKey': return this.revokeMyApiKey(ctx, request as $2.AccountSelfServiceRevokeMyApiKeyRequest);
+      case 'ListMyIdPLinks': return this.listMyIdPLinks(ctx, request as $2.AccountSelfServiceListMyIdPLinksRequest);
+      case 'UnlinkMyIdP': return this.unlinkMyIdP(ctx, request as $2.AccountSelfServiceUnlinkMyIdPRequest);
       default: throw $core.ArgumentError('Unknown method: $methodName');
     }
   }

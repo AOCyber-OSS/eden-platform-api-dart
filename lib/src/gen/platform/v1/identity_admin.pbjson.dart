@@ -60,6 +60,7 @@ const AccountData$json = {
     {'1': 'updated_at', '3': 12, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'updatedAt'},
     {'1': 'created_by', '3': 13, '4': 1, '5': 9, '10': 'createdBy'},
     {'1': 'last_modified_by', '3': 14, '4': 1, '5': 9, '10': 'lastModifiedBy'},
+    {'1': 'identity_id', '3': 15, '4': 1, '5': 9, '10': 'identityId'},
   ],
 };
 
@@ -75,7 +76,7 @@ final $typed_data.Uint8List accountDataDescriptor = $convert.base64Decode(
     '5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wUgljcmVhdGVkQXQSOQoKdXBkYXRlZF9hdBgMIAEo'
     'CzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSCXVwZGF0ZWRBdBIdCgpjcmVhdGVkX2J5GA'
     '0gASgJUgljcmVhdGVkQnkSKAoQbGFzdF9tb2RpZmllZF9ieRgOIAEoCVIObGFzdE1vZGlmaWVk'
-    'Qnk=');
+    'QnkSHwoLaWRlbnRpdHlfaWQYDyABKAlSCmlkZW50aXR5SWQ=');
 
 @$core.Deprecated('Use provisionAccountRequestDescriptor instead')
 const ProvisionAccountRequest$json = {
@@ -243,6 +244,82 @@ const UpdateAccountResponse$json = {
 final $typed_data.Uint8List updateAccountResponseDescriptor = $convert.base64Decode(
     'ChVVcGRhdGVBY2NvdW50UmVzcG9uc2USMgoHYWNjb3VudBgBIAEoCzIYLnBsYXRmb3JtLnYxLk'
     'FjY291bnREYXRhUgdhY2NvdW50');
+
+@$core.Deprecated('Use assistedAccountRecoveryRequestDescriptor instead')
+const AssistedAccountRecoveryRequest$json = {
+  '1': 'AssistedAccountRecoveryRequest',
+  '2': [
+    {'1': 'tenant_id', '3': 1, '4': 1, '5': 9, '10': 'tenantId'},
+    {'1': 'account_id', '3': 2, '4': 1, '5': 9, '10': 'accountId'},
+    {'1': 'new_email', '3': 3, '4': 1, '5': 9, '10': 'newEmail'},
+    {'1': 'reason', '3': 4, '4': 1, '5': 9, '10': 'reason'},
+  ],
+};
+
+/// Descriptor for `AssistedAccountRecoveryRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List assistedAccountRecoveryRequestDescriptor = $convert.base64Decode(
+    'Ch5Bc3Npc3RlZEFjY291bnRSZWNvdmVyeVJlcXVlc3QSGwoJdGVuYW50X2lkGAEgASgJUgh0ZW'
+    '5hbnRJZBIdCgphY2NvdW50X2lkGAIgASgJUglhY2NvdW50SWQSGwoJbmV3X2VtYWlsGAMgASgJ'
+    'UghuZXdFbWFpbBIWCgZyZWFzb24YBCABKAlSBnJlYXNvbg==');
+
+@$core.Deprecated('Use assistedAccountRecoveryResponseDescriptor instead')
+const AssistedAccountRecoveryResponse$json = {
+  '1': 'AssistedAccountRecoveryResponse',
+};
+
+/// Descriptor for `AssistedAccountRecoveryResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List assistedAccountRecoveryResponseDescriptor = $convert.base64Decode(
+    'Ch9Bc3Npc3RlZEFjY291bnRSZWNvdmVyeVJlc3BvbnNl');
+
+@$core.Deprecated('Use forcePasswordResetRequestDescriptor instead')
+const ForcePasswordResetRequest$json = {
+  '1': 'ForcePasswordResetRequest',
+  '2': [
+    {'1': 'tenant_id', '3': 1, '4': 1, '5': 9, '10': 'tenantId'},
+    {'1': 'account_id', '3': 2, '4': 1, '5': 9, '10': 'accountId'},
+    {'1': 'reason', '3': 3, '4': 1, '5': 9, '10': 'reason'},
+  ],
+};
+
+/// Descriptor for `ForcePasswordResetRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List forcePasswordResetRequestDescriptor = $convert.base64Decode(
+    'ChlGb3JjZVBhc3N3b3JkUmVzZXRSZXF1ZXN0EhsKCXRlbmFudF9pZBgBIAEoCVIIdGVuYW50SW'
+    'QSHQoKYWNjb3VudF9pZBgCIAEoCVIJYWNjb3VudElkEhYKBnJlYXNvbhgDIAEoCVIGcmVhc29u');
+
+@$core.Deprecated('Use forcePasswordResetResponseDescriptor instead')
+const ForcePasswordResetResponse$json = {
+  '1': 'ForcePasswordResetResponse',
+};
+
+/// Descriptor for `ForcePasswordResetResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List forcePasswordResetResponseDescriptor = $convert.base64Decode(
+    'ChpGb3JjZVBhc3N3b3JkUmVzZXRSZXNwb25zZQ==');
+
+@$core.Deprecated('Use sendAccountActivationRequestDescriptor instead')
+const SendAccountActivationRequest$json = {
+  '1': 'SendAccountActivationRequest',
+  '2': [
+    {'1': 'tenant_id', '3': 1, '4': 1, '5': 9, '10': 'tenantId'},
+    {'1': 'account_id', '3': 2, '4': 1, '5': 9, '10': 'accountId'},
+    {'1': 'reason', '3': 3, '4': 1, '5': 9, '10': 'reason'},
+    {'1': 'client_id', '3': 4, '4': 1, '5': 9, '10': 'clientId'},
+  ],
+};
+
+/// Descriptor for `SendAccountActivationRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sendAccountActivationRequestDescriptor = $convert.base64Decode(
+    'ChxTZW5kQWNjb3VudEFjdGl2YXRpb25SZXF1ZXN0EhsKCXRlbmFudF9pZBgBIAEoCVIIdGVuYW'
+    '50SWQSHQoKYWNjb3VudF9pZBgCIAEoCVIJYWNjb3VudElkEhYKBnJlYXNvbhgDIAEoCVIGcmVh'
+    'c29uEhsKCWNsaWVudF9pZBgEIAEoCVIIY2xpZW50SWQ=');
+
+@$core.Deprecated('Use sendAccountActivationResponseDescriptor instead')
+const SendAccountActivationResponse$json = {
+  '1': 'SendAccountActivationResponse',
+};
+
+/// Descriptor for `SendAccountActivationResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sendAccountActivationResponseDescriptor = $convert.base64Decode(
+    'Ch1TZW5kQWNjb3VudEFjdGl2YXRpb25SZXNwb25zZQ==');
 
 @$core.Deprecated('Use suspendAccountRequestDescriptor instead')
 const SuspendAccountRequest$json = {
@@ -971,6 +1048,70 @@ const AccountAdminServiceClearAccountMFAFactorsResponse$json = {
 final $typed_data.Uint8List accountAdminServiceClearAccountMFAFactorsResponseDescriptor = $convert.base64Decode(
     'CjFBY2NvdW50QWRtaW5TZXJ2aWNlQ2xlYXJBY2NvdW50TUZBRmFjdG9yc1Jlc3BvbnNl');
 
+@$core.Deprecated('Use accountAdminServiceListRecoveryEventsRequestDescriptor instead')
+const AccountAdminServiceListRecoveryEventsRequest$json = {
+  '1': 'AccountAdminServiceListRecoveryEventsRequest',
+  '2': [
+    {'1': 'tenant_id', '3': 1, '4': 1, '5': 9, '10': 'tenantId'},
+    {'1': 'account_id', '3': 2, '4': 1, '5': 9, '9': 0, '10': 'accountId'},
+    {'1': 'email', '3': 3, '4': 1, '5': 9, '9': 0, '10': 'email'},
+    {'1': 'reason', '3': 4, '4': 1, '5': 9, '10': 'reason'},
+    {'1': 'page_size', '3': 5, '4': 1, '5': 5, '10': 'pageSize'},
+    {'1': 'page_token', '3': 6, '4': 1, '5': 9, '10': 'pageToken'},
+  ],
+  '8': [
+    {'1': 'subject'},
+  ],
+};
+
+/// Descriptor for `AccountAdminServiceListRecoveryEventsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountAdminServiceListRecoveryEventsRequestDescriptor = $convert.base64Decode(
+    'CixBY2NvdW50QWRtaW5TZXJ2aWNlTGlzdFJlY292ZXJ5RXZlbnRzUmVxdWVzdBIbCgl0ZW5hbn'
+    'RfaWQYASABKAlSCHRlbmFudElkEh8KCmFjY291bnRfaWQYAiABKAlIAFIJYWNjb3VudElkEhYK'
+    'BWVtYWlsGAMgASgJSABSBWVtYWlsEhYKBnJlYXNvbhgEIAEoCVIGcmVhc29uEhsKCXBhZ2Vfc2'
+    'l6ZRgFIAEoBVIIcGFnZVNpemUSHQoKcGFnZV90b2tlbhgGIAEoCVIJcGFnZVRva2VuQgkKB3N1'
+    'YmplY3Q=');
+
+@$core.Deprecated('Use accountAdminServiceRecoveryEventDescriptor instead')
+const AccountAdminServiceRecoveryEvent$json = {
+  '1': 'AccountAdminServiceRecoveryEvent',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'requested_at', '3': 2, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'requestedAt'},
+    {'1': 'expires_at', '3': 3, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'expiresAt'},
+    {'1': 'consumed_at', '3': 4, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'consumedAt'},
+    {'1': 'refused_reason', '3': 5, '4': 1, '5': 9, '10': 'refusedReason'},
+    {'1': 'requesting_ip', '3': 6, '4': 1, '5': 9, '10': 'requestingIp'},
+    {'1': 'requesting_ua', '3': 7, '4': 1, '5': 9, '10': 'requestingUa'},
+    {'1': 'consumed_ip', '3': 8, '4': 1, '5': 9, '10': 'consumedIp'},
+  ],
+};
+
+/// Descriptor for `AccountAdminServiceRecoveryEvent`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountAdminServiceRecoveryEventDescriptor = $convert.base64Decode(
+    'CiBBY2NvdW50QWRtaW5TZXJ2aWNlUmVjb3ZlcnlFdmVudBIOCgJpZBgBIAEoCVICaWQSPQoMcm'
+    'VxdWVzdGVkX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFILcmVxdWVzdGVk'
+    'QXQSOQoKZXhwaXJlc19hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSCWV4cG'
+    'lyZXNBdBI7Cgtjb25zdW1lZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBS'
+    'CmNvbnN1bWVkQXQSJQoOcmVmdXNlZF9yZWFzb24YBSABKAlSDXJlZnVzZWRSZWFzb24SIwoNcm'
+    'VxdWVzdGluZ19pcBgGIAEoCVIMcmVxdWVzdGluZ0lwEiMKDXJlcXVlc3RpbmdfdWEYByABKAlS'
+    'DHJlcXVlc3RpbmdVYRIfCgtjb25zdW1lZF9pcBgIIAEoCVIKY29uc3VtZWRJcA==');
+
+@$core.Deprecated('Use accountAdminServiceListRecoveryEventsResponseDescriptor instead')
+const AccountAdminServiceListRecoveryEventsResponse$json = {
+  '1': 'AccountAdminServiceListRecoveryEventsResponse',
+  '2': [
+    {'1': 'events', '3': 1, '4': 3, '5': 11, '6': '.platform.v1.AccountAdminServiceRecoveryEvent', '10': 'events'},
+    {'1': 'next_page_token', '3': 2, '4': 1, '5': 9, '10': 'nextPageToken'},
+  ],
+};
+
+/// Descriptor for `AccountAdminServiceListRecoveryEventsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountAdminServiceListRecoveryEventsResponseDescriptor = $convert.base64Decode(
+    'Ci1BY2NvdW50QWRtaW5TZXJ2aWNlTGlzdFJlY292ZXJ5RXZlbnRzUmVzcG9uc2USRQoGZXZlbn'
+    'RzGAEgAygLMi0ucGxhdGZvcm0udjEuQWNjb3VudEFkbWluU2VydmljZVJlY292ZXJ5RXZlbnRS'
+    'BmV2ZW50cxImCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAlSDW5leHRQYWdlVG9rZW4=');
+
 const $core.Map<$core.String, $core.dynamic> AccountAdminServiceBase$json = {
   '1': 'AccountAdminService',
   '2': [
@@ -979,6 +1120,9 @@ const $core.Map<$core.String, $core.dynamic> AccountAdminServiceBase$json = {
     {'1': 'GetAccount', '2': '.platform.v1.GetAccountRequest', '3': '.platform.v1.GetAccountResponse'},
     {'1': 'ListAccounts', '2': '.platform.v1.ListAccountsRequest', '3': '.platform.v1.ListAccountsResponse'},
     {'1': 'UpdateAccount', '2': '.platform.v1.UpdateAccountRequest', '3': '.platform.v1.UpdateAccountResponse'},
+    {'1': 'AssistedAccountRecovery', '2': '.platform.v1.AssistedAccountRecoveryRequest', '3': '.platform.v1.AssistedAccountRecoveryResponse'},
+    {'1': 'ForcePasswordReset', '2': '.platform.v1.ForcePasswordResetRequest', '3': '.platform.v1.ForcePasswordResetResponse'},
+    {'1': 'SendAccountActivation', '2': '.platform.v1.SendAccountActivationRequest', '3': '.platform.v1.SendAccountActivationResponse'},
     {'1': 'SuspendAccount', '2': '.platform.v1.SuspendAccountRequest', '3': '.platform.v1.SuspendAccountResponse'},
     {'1': 'RecoverAccount', '2': '.platform.v1.RecoverAccountRequest', '3': '.platform.v1.RecoverAccountResponse'},
     {'1': 'DeprovisionAccount', '2': '.platform.v1.DeprovisionAccountRequest', '3': '.platform.v1.DeprovisionAccountResponse'},
@@ -1000,6 +1144,7 @@ const $core.Map<$core.String, $core.dynamic> AccountAdminServiceBase$json = {
     {'1': 'SubmitRecertificationDecision', '2': '.platform.v1.AccountAdminServiceSubmitRecertificationDecisionRequest', '3': '.platform.v1.AccountAdminServiceSubmitRecertificationDecisionResponse'},
     {'1': 'GetRecertificationHistory', '2': '.platform.v1.AccountAdminServiceGetRecertificationHistoryRequest', '3': '.platform.v1.AccountAdminServiceGetRecertificationHistoryResponse'},
     {'1': 'ClearAccountMFAFactors', '2': '.platform.v1.AccountAdminServiceClearAccountMFAFactorsRequest', '3': '.platform.v1.AccountAdminServiceClearAccountMFAFactorsResponse'},
+    {'1': 'ListRecoveryEvents', '2': '.platform.v1.AccountAdminServiceListRecoveryEventsRequest', '3': '.platform.v1.AccountAdminServiceListRecoveryEventsResponse'},
   ],
 };
 
@@ -1018,6 +1163,12 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>> AccountAdm
   '.platform.v1.ListAccountsResponse': ListAccountsResponse$json,
   '.platform.v1.UpdateAccountRequest': UpdateAccountRequest$json,
   '.platform.v1.UpdateAccountResponse': UpdateAccountResponse$json,
+  '.platform.v1.AssistedAccountRecoveryRequest': AssistedAccountRecoveryRequest$json,
+  '.platform.v1.AssistedAccountRecoveryResponse': AssistedAccountRecoveryResponse$json,
+  '.platform.v1.ForcePasswordResetRequest': ForcePasswordResetRequest$json,
+  '.platform.v1.ForcePasswordResetResponse': ForcePasswordResetResponse$json,
+  '.platform.v1.SendAccountActivationRequest': SendAccountActivationRequest$json,
+  '.platform.v1.SendAccountActivationResponse': SendAccountActivationResponse$json,
   '.platform.v1.SuspendAccountRequest': SuspendAccountRequest$json,
   '.platform.v1.SuspendAccountResponse': SuspendAccountResponse$json,
   '.platform.v1.RecoverAccountRequest': RecoverAccountRequest$json,
@@ -1066,6 +1217,9 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>> AccountAdm
   '.platform.v1.RecertificationHistoryRow': RecertificationHistoryRow$json,
   '.platform.v1.AccountAdminServiceClearAccountMFAFactorsRequest': AccountAdminServiceClearAccountMFAFactorsRequest$json,
   '.platform.v1.AccountAdminServiceClearAccountMFAFactorsResponse': AccountAdminServiceClearAccountMFAFactorsResponse$json,
+  '.platform.v1.AccountAdminServiceListRecoveryEventsRequest': AccountAdminServiceListRecoveryEventsRequest$json,
+  '.platform.v1.AccountAdminServiceListRecoveryEventsResponse': AccountAdminServiceListRecoveryEventsResponse$json,
+  '.platform.v1.AccountAdminServiceRecoveryEvent': AccountAdminServiceRecoveryEvent$json,
 };
 
 /// Descriptor for `AccountAdminService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
@@ -1078,7 +1232,13 @@ final $typed_data.Uint8List accountAdminServiceDescriptor = $convert.base64Decod
     'F1ZXN0Gh8ucGxhdGZvcm0udjEuR2V0QWNjb3VudFJlc3BvbnNlElMKDExpc3RBY2NvdW50cxIg'
     'LnBsYXRmb3JtLnYxLkxpc3RBY2NvdW50c1JlcXVlc3QaIS5wbGF0Zm9ybS52MS5MaXN0QWNjb3'
     'VudHNSZXNwb25zZRJWCg1VcGRhdGVBY2NvdW50EiEucGxhdGZvcm0udjEuVXBkYXRlQWNjb3Vu'
-    'dFJlcXVlc3QaIi5wbGF0Zm9ybS52MS5VcGRhdGVBY2NvdW50UmVzcG9uc2USWQoOU3VzcGVuZE'
+    'dFJlcXVlc3QaIi5wbGF0Zm9ybS52MS5VcGRhdGVBY2NvdW50UmVzcG9uc2USdAoXQXNzaXN0ZW'
+    'RBY2NvdW50UmVjb3ZlcnkSKy5wbGF0Zm9ybS52MS5Bc3Npc3RlZEFjY291bnRSZWNvdmVyeVJl'
+    'cXVlc3QaLC5wbGF0Zm9ybS52MS5Bc3Npc3RlZEFjY291bnRSZWNvdmVyeVJlc3BvbnNlEmUKEk'
+    'ZvcmNlUGFzc3dvcmRSZXNldBImLnBsYXRmb3JtLnYxLkZvcmNlUGFzc3dvcmRSZXNldFJlcXVl'
+    'c3QaJy5wbGF0Zm9ybS52MS5Gb3JjZVBhc3N3b3JkUmVzZXRSZXNwb25zZRJuChVTZW5kQWNjb3'
+    'VudEFjdGl2YXRpb24SKS5wbGF0Zm9ybS52MS5TZW5kQWNjb3VudEFjdGl2YXRpb25SZXF1ZXN0'
+    'GioucGxhdGZvcm0udjEuU2VuZEFjY291bnRBY3RpdmF0aW9uUmVzcG9uc2USWQoOU3VzcGVuZE'
     'FjY291bnQSIi5wbGF0Zm9ybS52MS5TdXNwZW5kQWNjb3VudFJlcXVlc3QaIy5wbGF0Zm9ybS52'
     'MS5TdXNwZW5kQWNjb3VudFJlc3BvbnNlElkKDlJlY292ZXJBY2NvdW50EiIucGxhdGZvcm0udj'
     'EuUmVjb3ZlckFjY291bnRSZXF1ZXN0GiMucGxhdGZvcm0udjEuUmVjb3ZlckFjY291bnRSZXNw'
@@ -1119,5 +1279,7 @@ final $typed_data.Uint8List accountAdminServiceDescriptor = $convert.base64Decod
     'ZmljYXRpb25IaXN0b3J5UmVzcG9uc2USlwEKFkNsZWFyQWNjb3VudE1GQUZhY3RvcnMSPS5wbG'
     'F0Zm9ybS52MS5BY2NvdW50QWRtaW5TZXJ2aWNlQ2xlYXJBY2NvdW50TUZBRmFjdG9yc1JlcXVl'
     'c3QaPi5wbGF0Zm9ybS52MS5BY2NvdW50QWRtaW5TZXJ2aWNlQ2xlYXJBY2NvdW50TUZBRmFjdG'
-    '9yc1Jlc3BvbnNl');
+    '9yc1Jlc3BvbnNlEosBChJMaXN0UmVjb3ZlcnlFdmVudHMSOS5wbGF0Zm9ybS52MS5BY2NvdW50'
+    'QWRtaW5TZXJ2aWNlTGlzdFJlY292ZXJ5RXZlbnRzUmVxdWVzdBo6LnBsYXRmb3JtLnYxLkFjY2'
+    '91bnRBZG1pblNlcnZpY2VMaXN0UmVjb3ZlcnlFdmVudHNSZXNwb25zZQ==');
 

@@ -119,6 +119,25 @@ final $typed_data.Uint8List apiKeySummaryDescriptor = $convert.base64Decode(
     'cGlyZXNBdBI8CgxsYXN0X3VzZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW'
     '1wUgpsYXN0VXNlZEF0');
 
+@$core.Deprecated('Use idPLinkDescriptor instead')
+const IdPLink$json = {
+  '1': 'IdPLink',
+  '2': [
+    {'1': 'external_idp_id', '3': 1, '4': 1, '5': 9, '10': 'externalIdpId'},
+    {'1': 'idp_name', '3': 2, '4': 1, '5': 9, '10': 'idpName'},
+    {'1': 'idp_subject', '3': 3, '4': 1, '5': 9, '10': 'idpSubject'},
+    {'1': 'idp_email', '3': 4, '4': 1, '5': 9, '10': 'idpEmail'},
+    {'1': 'created_at', '3': 5, '4': 1, '5': 9, '10': 'createdAt'},
+  ],
+};
+
+/// Descriptor for `IdPLink`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List idPLinkDescriptor = $convert.base64Decode(
+    'CgdJZFBMaW5rEiYKD2V4dGVybmFsX2lkcF9pZBgBIAEoCVINZXh0ZXJuYWxJZHBJZBIZCghpZH'
+    'BfbmFtZRgCIAEoCVIHaWRwTmFtZRIfCgtpZHBfc3ViamVjdBgDIAEoCVIKaWRwU3ViamVjdBIb'
+    'CglpZHBfZW1haWwYBCABKAlSCGlkcEVtYWlsEh0KCmNyZWF0ZWRfYXQYBSABKAlSCWNyZWF0ZW'
+    'RBdA==');
+
 @$core.Deprecated('Use accountSelfServiceGetMyProfileRequestDescriptor instead')
 const AccountSelfServiceGetMyProfileRequest$json = {
   '1': 'AccountSelfServiceGetMyProfileRequest',
@@ -283,6 +302,54 @@ const AccountSelfServiceRevokeMyApiKeyResponse$json = {
 final $typed_data.Uint8List accountSelfServiceRevokeMyApiKeyResponseDescriptor = $convert.base64Decode(
     'CihBY2NvdW50U2VsZlNlcnZpY2VSZXZva2VNeUFwaUtleVJlc3BvbnNl');
 
+@$core.Deprecated('Use accountSelfServiceListMyIdPLinksRequestDescriptor instead')
+const AccountSelfServiceListMyIdPLinksRequest$json = {
+  '1': 'AccountSelfServiceListMyIdPLinksRequest',
+};
+
+/// Descriptor for `AccountSelfServiceListMyIdPLinksRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountSelfServiceListMyIdPLinksRequestDescriptor = $convert.base64Decode(
+    'CidBY2NvdW50U2VsZlNlcnZpY2VMaXN0TXlJZFBMaW5rc1JlcXVlc3Q=');
+
+@$core.Deprecated('Use listMyIdPLinksResponseDescriptor instead')
+const ListMyIdPLinksResponse$json = {
+  '1': 'ListMyIdPLinksResponse',
+  '2': [
+    {'1': 'links', '3': 1, '4': 3, '5': 11, '6': '.platform.v1.IdPLink', '10': 'links'},
+  ],
+};
+
+/// Descriptor for `ListMyIdPLinksResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listMyIdPLinksResponseDescriptor = $convert.base64Decode(
+    'ChZMaXN0TXlJZFBMaW5rc1Jlc3BvbnNlEioKBWxpbmtzGAEgAygLMhQucGxhdGZvcm0udjEuSW'
+    'RQTGlua1IFbGlua3M=');
+
+@$core.Deprecated('Use accountSelfServiceUnlinkMyIdPRequestDescriptor instead')
+const AccountSelfServiceUnlinkMyIdPRequest$json = {
+  '1': 'AccountSelfServiceUnlinkMyIdPRequest',
+  '2': [
+    {'1': 'external_idp_id', '3': 1, '4': 1, '5': 9, '10': 'externalIdpId'},
+  ],
+};
+
+/// Descriptor for `AccountSelfServiceUnlinkMyIdPRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountSelfServiceUnlinkMyIdPRequestDescriptor = $convert.base64Decode(
+    'CiRBY2NvdW50U2VsZlNlcnZpY2VVbmxpbmtNeUlkUFJlcXVlc3QSJgoPZXh0ZXJuYWxfaWRwX2'
+    'lkGAEgASgJUg1leHRlcm5hbElkcElk');
+
+@$core.Deprecated('Use accountSelfServiceUnlinkMyIdPResponseDescriptor instead')
+const AccountSelfServiceUnlinkMyIdPResponse$json = {
+  '1': 'AccountSelfServiceUnlinkMyIdPResponse',
+  '2': [
+    {'1': 'remaining', '3': 1, '4': 3, '5': 11, '6': '.platform.v1.IdPLink', '10': 'remaining'},
+  ],
+};
+
+/// Descriptor for `AccountSelfServiceUnlinkMyIdPResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List accountSelfServiceUnlinkMyIdPResponseDescriptor = $convert.base64Decode(
+    'CiVBY2NvdW50U2VsZlNlcnZpY2VVbmxpbmtNeUlkUFJlc3BvbnNlEjIKCXJlbWFpbmluZxgBIA'
+    'MoCzIULnBsYXRmb3JtLnYxLklkUExpbmtSCXJlbWFpbmluZw==');
+
 const $core.Map<$core.String, $core.dynamic> AccountSelfServiceBase$json = {
   '1': 'AccountSelfService',
   '2': [
@@ -294,6 +361,8 @@ const $core.Map<$core.String, $core.dynamic> AccountSelfServiceBase$json = {
     {'1': 'RevokeMyOAuthGrant', '2': '.platform.v1.AccountSelfServiceRevokeMyOAuthGrantRequest', '3': '.platform.v1.AccountSelfServiceRevokeMyOAuthGrantResponse'},
     {'1': 'ListMyApiKeys', '2': '.platform.v1.AccountSelfServiceListMyApiKeysRequest', '3': '.platform.v1.ListMyApiKeysResponse'},
     {'1': 'RevokeMyApiKey', '2': '.platform.v1.AccountSelfServiceRevokeMyApiKeyRequest', '3': '.platform.v1.AccountSelfServiceRevokeMyApiKeyResponse'},
+    {'1': 'ListMyIdPLinks', '2': '.platform.v1.AccountSelfServiceListMyIdPLinksRequest', '3': '.platform.v1.ListMyIdPLinksResponse'},
+    {'1': 'UnlinkMyIdP', '2': '.platform.v1.AccountSelfServiceUnlinkMyIdPRequest', '3': '.platform.v1.AccountSelfServiceUnlinkMyIdPResponse'},
   ],
 };
 
@@ -319,6 +388,11 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>> AccountSel
   '.platform.v1.ApiKeySummary': ApiKeySummary$json,
   '.platform.v1.AccountSelfServiceRevokeMyApiKeyRequest': AccountSelfServiceRevokeMyApiKeyRequest$json,
   '.platform.v1.AccountSelfServiceRevokeMyApiKeyResponse': AccountSelfServiceRevokeMyApiKeyResponse$json,
+  '.platform.v1.AccountSelfServiceListMyIdPLinksRequest': AccountSelfServiceListMyIdPLinksRequest$json,
+  '.platform.v1.ListMyIdPLinksResponse': ListMyIdPLinksResponse$json,
+  '.platform.v1.IdPLink': IdPLink$json,
+  '.platform.v1.AccountSelfServiceUnlinkMyIdPRequest': AccountSelfServiceUnlinkMyIdPRequest$json,
+  '.platform.v1.AccountSelfServiceUnlinkMyIdPResponse': AccountSelfServiceUnlinkMyIdPResponse$json,
 };
 
 /// Descriptor for `AccountSelfService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
@@ -339,5 +413,9 @@ final $typed_data.Uint8List accountSelfServiceDescriptor = $convert.base64Decode
     'BsYXRmb3JtLnYxLkFjY291bnRTZWxmU2VydmljZUxpc3RNeUFwaUtleXNSZXF1ZXN0GiIucGxh'
     'dGZvcm0udjEuTGlzdE15QXBpS2V5c1Jlc3BvbnNlEn0KDlJldm9rZU15QXBpS2V5EjQucGxhdG'
     'Zvcm0udjEuQWNjb3VudFNlbGZTZXJ2aWNlUmV2b2tlTXlBcGlLZXlSZXF1ZXN0GjUucGxhdGZv'
-    'cm0udjEuQWNjb3VudFNlbGZTZXJ2aWNlUmV2b2tlTXlBcGlLZXlSZXNwb25zZQ==');
+    'cm0udjEuQWNjb3VudFNlbGZTZXJ2aWNlUmV2b2tlTXlBcGlLZXlSZXNwb25zZRJrCg5MaXN0TX'
+    'lJZFBMaW5rcxI0LnBsYXRmb3JtLnYxLkFjY291bnRTZWxmU2VydmljZUxpc3RNeUlkUExpbmtz'
+    'UmVxdWVzdBojLnBsYXRmb3JtLnYxLkxpc3RNeUlkUExpbmtzUmVzcG9uc2USdAoLVW5saW5rTX'
+    'lJZFASMS5wbGF0Zm9ybS52MS5BY2NvdW50U2VsZlNlcnZpY2VVbmxpbmtNeUlkUFJlcXVlc3Qa'
+    'Mi5wbGF0Zm9ybS52MS5BY2NvdW50U2VsZlNlcnZpY2VVbmxpbmtNeUlkUFJlc3BvbnNl');
 

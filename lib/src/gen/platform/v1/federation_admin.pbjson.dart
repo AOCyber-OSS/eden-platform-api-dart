@@ -557,6 +557,76 @@ final $typed_data.Uint8List federationAdminServiceRegisterDownstreamClientRespon
     'USMAoGY2xpZW50GAEgASgLMhgucGxhdGZvcm0udjEuT0F1dGhDbGllbnRSBmNsaWVudBIjCg1j'
     'bGllbnRfc2VjcmV0GAIgASgJUgxjbGllbnRTZWNyZXQ=');
 
+@$core.Deprecated('Use clientIdPOptionDescriptor instead')
+const ClientIdPOption$json = {
+  '1': 'ClientIdPOption',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'client_id', '3': 2, '4': 1, '5': 9, '10': 'clientId'},
+    {'1': 'idp_id', '3': 3, '4': 1, '5': 9, '10': 'idpId'},
+    {'1': 'enabled', '3': 4, '4': 1, '5': 8, '10': 'enabled'},
+  ],
+};
+
+/// Descriptor for `ClientIdPOption`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List clientIdPOptionDescriptor = $convert.base64Decode(
+    'Cg9DbGllbnRJZFBPcHRpb24SDgoCaWQYASABKAlSAmlkEhsKCWNsaWVudF9pZBgCIAEoCVIIY2'
+    'xpZW50SWQSFQoGaWRwX2lkGAMgASgJUgVpZHBJZBIYCgdlbmFibGVkGAQgASgIUgdlbmFibGVk');
+
+@$core.Deprecated('Use federationAdminServiceAddClientIdPOptionRequestDescriptor instead')
+const FederationAdminServiceAddClientIdPOptionRequest$json = {
+  '1': 'FederationAdminServiceAddClientIdPOptionRequest',
+  '2': [
+    {'1': 'client_id', '3': 1, '4': 1, '5': 9, '10': 'clientId'},
+    {'1': 'idp_id', '3': 2, '4': 1, '5': 9, '10': 'idpId'},
+  ],
+};
+
+/// Descriptor for `FederationAdminServiceAddClientIdPOptionRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List federationAdminServiceAddClientIdPOptionRequestDescriptor = $convert.base64Decode(
+    'Ci9GZWRlcmF0aW9uQWRtaW5TZXJ2aWNlQWRkQ2xpZW50SWRQT3B0aW9uUmVxdWVzdBIbCgljbG'
+    'llbnRfaWQYASABKAlSCGNsaWVudElkEhUKBmlkcF9pZBgCIAEoCVIFaWRwSWQ=');
+
+@$core.Deprecated('Use federationAdminServiceAddClientIdPOptionResponseDescriptor instead')
+const FederationAdminServiceAddClientIdPOptionResponse$json = {
+  '1': 'FederationAdminServiceAddClientIdPOptionResponse',
+  '2': [
+    {'1': 'option', '3': 1, '4': 1, '5': 11, '6': '.platform.v1.ClientIdPOption', '10': 'option'},
+  ],
+};
+
+/// Descriptor for `FederationAdminServiceAddClientIdPOptionResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List federationAdminServiceAddClientIdPOptionResponseDescriptor = $convert.base64Decode(
+    'CjBGZWRlcmF0aW9uQWRtaW5TZXJ2aWNlQWRkQ2xpZW50SWRQT3B0aW9uUmVzcG9uc2USNAoGb3'
+    'B0aW9uGAEgASgLMhwucGxhdGZvcm0udjEuQ2xpZW50SWRQT3B0aW9uUgZvcHRpb24=');
+
+@$core.Deprecated('Use federationAdminServiceRemoveClientIdPOptionRequestDescriptor instead')
+const FederationAdminServiceRemoveClientIdPOptionRequest$json = {
+  '1': 'FederationAdminServiceRemoveClientIdPOptionRequest',
+  '2': [
+    {'1': 'client_id', '3': 1, '4': 1, '5': 9, '10': 'clientId'},
+    {'1': 'idp_id', '3': 2, '4': 1, '5': 9, '10': 'idpId'},
+  ],
+};
+
+/// Descriptor for `FederationAdminServiceRemoveClientIdPOptionRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List federationAdminServiceRemoveClientIdPOptionRequestDescriptor = $convert.base64Decode(
+    'CjJGZWRlcmF0aW9uQWRtaW5TZXJ2aWNlUmVtb3ZlQ2xpZW50SWRQT3B0aW9uUmVxdWVzdBIbCg'
+    'ljbGllbnRfaWQYASABKAlSCGNsaWVudElkEhUKBmlkcF9pZBgCIAEoCVIFaWRwSWQ=');
+
+@$core.Deprecated('Use federationAdminServiceRemoveClientIdPOptionResponseDescriptor instead')
+const FederationAdminServiceRemoveClientIdPOptionResponse$json = {
+  '1': 'FederationAdminServiceRemoveClientIdPOptionResponse',
+  '2': [
+    {'1': 'option', '3': 1, '4': 1, '5': 11, '6': '.platform.v1.ClientIdPOption', '10': 'option'},
+  ],
+};
+
+/// Descriptor for `FederationAdminServiceRemoveClientIdPOptionResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List federationAdminServiceRemoveClientIdPOptionResponseDescriptor = $convert.base64Decode(
+    'CjNGZWRlcmF0aW9uQWRtaW5TZXJ2aWNlUmVtb3ZlQ2xpZW50SWRQT3B0aW9uUmVzcG9uc2USNA'
+    'oGb3B0aW9uGAEgASgLMhwucGxhdGZvcm0udjEuQ2xpZW50SWRQT3B0aW9uUgZvcHRpb24=');
+
 const $core.Map<$core.String, $core.dynamic> FederationAdminServiceBase$json = {
   '1': 'FederationAdminService',
   '2': [
@@ -576,6 +646,8 @@ const $core.Map<$core.String, $core.dynamic> FederationAdminServiceBase$json = {
     {'1': 'ListDownstreamSPs', '2': '.platform.v1.FederationAdminServiceListDownstreamSPsRequest', '3': '.platform.v1.FederationAdminServiceListDownstreamSPsResponse'},
     {'1': 'DeleteDownstreamSP', '2': '.platform.v1.FederationAdminServiceDeleteDownstreamSPRequest', '3': '.platform.v1.FederationAdminServiceDeleteDownstreamSPResponse'},
     {'1': 'RegisterDownstreamClient', '2': '.platform.v1.FederationAdminServiceRegisterDownstreamClientRequest', '3': '.platform.v1.FederationAdminServiceRegisterDownstreamClientResponse'},
+    {'1': 'AddClientIdPOption', '2': '.platform.v1.FederationAdminServiceAddClientIdPOptionRequest', '3': '.platform.v1.FederationAdminServiceAddClientIdPOptionResponse'},
+    {'1': 'RemoveClientIdPOption', '2': '.platform.v1.FederationAdminServiceRemoveClientIdPOptionRequest', '3': '.platform.v1.FederationAdminServiceRemoveClientIdPOptionResponse'},
   ],
 };
 
@@ -622,6 +694,11 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>> Federation
   '.platform.v1.FederationAdminServiceRegisterDownstreamClientRequest': FederationAdminServiceRegisterDownstreamClientRequest$json,
   '.platform.v1.FederationAdminServiceRegisterDownstreamClientResponse': FederationAdminServiceRegisterDownstreamClientResponse$json,
   '.platform.v1.OAuthClient': $12.OAuthClient$json,
+  '.platform.v1.FederationAdminServiceAddClientIdPOptionRequest': FederationAdminServiceAddClientIdPOptionRequest$json,
+  '.platform.v1.FederationAdminServiceAddClientIdPOptionResponse': FederationAdminServiceAddClientIdPOptionResponse$json,
+  '.platform.v1.ClientIdPOption': ClientIdPOption$json,
+  '.platform.v1.FederationAdminServiceRemoveClientIdPOptionRequest': FederationAdminServiceRemoveClientIdPOptionRequest$json,
+  '.platform.v1.FederationAdminServiceRemoveClientIdPOptionResponse': FederationAdminServiceRemoveClientIdPOptionResponse$json,
 };
 
 /// Descriptor for `FederationAdminService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
@@ -670,5 +747,10 @@ final $typed_data.Uint8List federationAdminServiceDescriptor = $convert.base64De
     '5zdHJlYW1TUFJlc3BvbnNlEqMBChhSZWdpc3RlckRvd25zdHJlYW1DbGllbnQSQi5wbGF0Zm9y'
     'bS52MS5GZWRlcmF0aW9uQWRtaW5TZXJ2aWNlUmVnaXN0ZXJEb3duc3RyZWFtQ2xpZW50UmVxdW'
     'VzdBpDLnBsYXRmb3JtLnYxLkZlZGVyYXRpb25BZG1pblNlcnZpY2VSZWdpc3RlckRvd25zdHJl'
-    'YW1DbGllbnRSZXNwb25zZQ==');
+    'YW1DbGllbnRSZXNwb25zZRKRAQoSQWRkQ2xpZW50SWRQT3B0aW9uEjwucGxhdGZvcm0udjEuRm'
+    'VkZXJhdGlvbkFkbWluU2VydmljZUFkZENsaWVudElkUE9wdGlvblJlcXVlc3QaPS5wbGF0Zm9y'
+    'bS52MS5GZWRlcmF0aW9uQWRtaW5TZXJ2aWNlQWRkQ2xpZW50SWRQT3B0aW9uUmVzcG9uc2USmg'
+    'EKFVJlbW92ZUNsaWVudElkUE9wdGlvbhI/LnBsYXRmb3JtLnYxLkZlZGVyYXRpb25BZG1pblNl'
+    'cnZpY2VSZW1vdmVDbGllbnRJZFBPcHRpb25SZXF1ZXN0GkAucGxhdGZvcm0udjEuRmVkZXJhdG'
+    'lvbkFkbWluU2VydmljZVJlbW92ZUNsaWVudElkUE9wdGlvblJlc3BvbnNl');
 

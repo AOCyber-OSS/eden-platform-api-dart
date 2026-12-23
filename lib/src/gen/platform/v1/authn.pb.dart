@@ -432,6 +432,7 @@ class ResolveWorkspace extends $pb.GeneratedMessage {
   factory ResolveWorkspace({
     $core.String? tenantId,
     $core.String? displayName,
+    $core.Iterable<AuthMethod>? authMethods,
   }) {
     final $result = create();
     if (tenantId != null) {
@@ -439,6 +440,9 @@ class ResolveWorkspace extends $pb.GeneratedMessage {
     }
     if (displayName != null) {
       $result.displayName = displayName;
+    }
+    if (authMethods != null) {
+      $result.authMethods.addAll(authMethods);
     }
     return $result;
   }
@@ -449,6 +453,7 @@ class ResolveWorkspace extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ResolveWorkspace', package: const $pb.PackageName(_omitMessageNames ? '' : 'platform.v1'), createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'tenantId')
     ..aOS(2, _omitFieldNames ? '' : 'displayName')
+    ..pc<AuthMethod>(3, _omitFieldNames ? '' : 'authMethods', $pb.PbFieldType.KE, valueOf: AuthMethod.valueOf, enumValues: AuthMethod.values, defaultEnumValue: AuthMethod.AUTH_METHOD_UNSPECIFIED)
     ..hasRequiredFields = false
   ;
 
@@ -490,6 +495,31 @@ class ResolveWorkspace extends $pb.GeneratedMessage {
   $core.bool hasDisplayName() => $_has(1);
   @$pb.TagNumber(2)
   void clearDisplayName() => clearField(2);
+
+  ///  auth_methods lists what this email can sign in with FOR THIS WORKSPACE.
+  ///
+  ///  ENUMERATION SAFETY — the reason this field lives here and not on the
+  ///  response. ResolveWorkspacesByEmail is deliberately unauthenticated and
+  ///  must never become an email-existence oracle: an unknown address, a
+  ///  legacy/NULL identity, and a verified identity with zero memberships all
+  ///  return the IDENTICAL RESOLVE_STATUS_NONE with an empty workspace list.
+  ///
+  ///  Hanging auth methods off each workspace preserves that by construction.
+  ///  An address with no workspaces has nowhere to carry methods, so its
+  ///  response stays byte-identical to today's. A top-level methods field would
+  ///  have broken this the moment it answered differently for a known address —
+  ///  which is exactly how a uniform response becomes an oracle.
+  ///
+  ///  CLIENT CONTRACT: on RESOLVE_STATUS_NONE the client MUST still present a
+  ///  plausible sign-in form (default to password) and let the attempt fail
+  ///  generically. Rendering "no such account" would reintroduce at the UI layer
+  ///  the very leak this shape prevents.
+  ///
+  ///  Empty on a populated workspace means "not determined", not "no methods
+  ///  available" — treat it as the password default rather than locking the user
+  ///  out of a workspace they belong to.
+  @$pb.TagNumber(3)
+  $core.List<AuthMethod> get authMethods => $_getList(2);
 }
 
 class ResolveWorkspacesByEmailResponse extends $pb.GeneratedMessage {
